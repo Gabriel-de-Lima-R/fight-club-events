@@ -84,6 +84,8 @@ Como os dados chegam ao banco (fluxo manual, ver CLAUDE.md):
 
 Segurança: a chave publicável do Supabase fica no código. A RLS só permite leitura para o acesso anônimo. A senha do banco e a chave service_role nunca entram no repositório.
 
+Gravação automática (MVP4, em construção): [supabase/coletor.sql](../supabase/coletor.sql) cria o papel `coletor`, que só pode executar a função `upsert_evento`. Ela valida o evento, insere e atualiza, nunca apaga, registra as mudanças em `coletor_log` e deixa em `coletor_alertas` o que precisa ser resolvido à mão. A Azure Function que vai chamá-la ainda não existe. Quando ela começar a gravar, o banco poderá ficar à frente do JSON, e o `dados.sql` não deverá mais ser colado.
+
 ## 3. Modelo de dados
 
 Fonte: [supabase/schema.sql](../supabase/schema.sql).

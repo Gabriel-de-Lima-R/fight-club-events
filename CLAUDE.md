@@ -49,6 +49,7 @@ Site estático, gratuito e sem login que reúne a agenda dos próximos eventos d
 - .github/workflows/coletor-ufc.yml: GitHub Actions do coletor (MVP4). DESATIVADO e a ser removido: o stakeholder pediu Azure no lugar do Actions (veja a seção "MVP4")
 - supabase/schema.sql: tabelas e regras de segurança (RLS) do PostgreSQL (MVP2)
 - supabase/dados.sql: gerado, não editar à mão (MVP2)
+- supabase/coletor.sql: gravação do coletor automático (MVP4): papel coletor, função upsert_evento e tabelas coletor_log e coletor_alertas. Pode ser rodado de novo
 - images/lutadores/: fotos dos lutadores, uma por lutador, já recortadas, em WebP e com o nome em minúsculas (MVP3)
 - fonts/: fontes Inter e Barlow Condensed (licença SIL OFL), hospedadas no projeto
 - docs/arquitetura.md: diagramas da arquitetura em Mermaid (MVP3)
@@ -183,10 +184,19 @@ Estado atual:
 - LEMBRETE: os 3 eventos novos da UFC de jan/fev de 2027 (Rodriguez x Garcia, Bonfim x Brady, Pyfer x Nickal) NÃO foram cadastrados no eventos.json de propósito. Decisão do mantenedor (2026-11-21): cadastrar só quando o coletor rodar na Azure, usando-os como primeiro teste real do fluxo automático. Não cadastrar à mão antes disso.
 - Jungle Fight 157 (28/11/2026): card anunciado e cadastrado à mão em 2026-11-21, só com a luta principal informada pelo mantenedor (Marcelo Medeiros x Agy Sardari, peso leve, disputa de cinturão). A fonte oficial (junglefc.com.br) ainda não mostrava o evento nessa data; o source_url continua sendo a home. Completado no mesmo dia: local (SEST SENAT, Itajaí), nacionalidade do Medeiros (Brasileiro) e fotos dos dois lutadores (uso autorizado). Os cartéis não existem na fonte e ficam null. Decisão do mantenedor: o source_url do Jungle Fight 157 não será atualizado, porque o site oficial não monta páginas dedicadas por evento; fica a home (junglefc.com.br). O dados.sql já foi colado no Supabase.
 
-Perguntas em aberto (responder antes da próxima fase):
-1. A Function pode gravar direto no Supabase, com a chave no Key Vault (mudando a regra do service_role)?
-2. O que fazer com o eventos.json como fallback: a Function atualiza o arquivo no repositório ou ele deixa de ser a fonte?
-3. A assinatura Azure já existe e está no tier gratuito?
+Decisões de 2026-12-03 (substituem, no que divergirem, o plano proposto acima):
+- Gravação no Supabase sem a chave service_role: o papel coletor só pode executar a função upsert_evento (supabase/coletor.sql, já aplicado no Supabase). A regra que proíbe a service_role continua valendo.
+- O coletor NUNCA apaga nada, nem em luta cancelada. Luta que sumiu, troca de adversário, resultado divergente, status que regride, transmissão que sumiu ou possível duplicado viram alerta em coletor_alertas, resolvido à mão. Evento que passa a cancelado tem o status atualizado e também gera alerta. Cada mudança fica em coletor_log.
+- As regras de scripts/validar.js estão repetidas na função coletor_validar: mudou um, mudar o outro.
+- eventos.json: a Function não mexe nele. Ele pode ficar desatualizado em relação ao banco e é atualizado depois pelo mantenedor com o Claude. Atenção: depois que o coletor começar a gravar, NÃO colar o dados.sql no Supabase (ele apaga e reinsere tudo); correções manuais usam SQL só do evento afetado.
+- Organizações: automatizar UFC primeiro, depois PFL, ONE e KSW. Jungle Fight fica fora por ora. O mantenedor leu os termos de uso e informou que permitem.
+- Azure: conta criada com crédito de teste de US$ 200 (cerca de 30 dias), assinatura "Azure subscription 1" ativa, orçamento com alerta de US$ 1 criado, Azure CLI instalado e az login feito. Nenhum recurso criado ainda.
+- Senha do papel coletor: ainda não definida (o papel está sem login). Definir só quando a Function existir, direto no SQL Editor e nas configurações dela.
+
+Em aberto:
+1. Conferir na página oficial o que acontece com a assinatura e a Function quando o crédito de teste acabar, antes de criar recursos (precisa continuar gratuito).
+2. Escrever a Function (Timer Trigger) e o aviso por e-mail dos alertas, conferindo o custo antes.
+3. Definir como trazer para o eventos.json os eventos que só existirem no banco.
 
 ## Fora dos MVPs (não implementar sem pedido)
 
