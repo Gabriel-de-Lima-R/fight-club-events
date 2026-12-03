@@ -1344,7 +1344,11 @@
               "nationality": "Canadense",
               "record": null
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         }
       ]
     },

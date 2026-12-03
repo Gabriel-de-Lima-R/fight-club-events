@@ -113,7 +113,7 @@ insert into public.fights (event_id, "order", card_section, weight_class, weight
 ('ufc-fn-2026-11-21-prochazka-stirling', 1, 'main_event', 'Peso Meio-pesado', 205, 'win', 2),
 ('ksw-123-2026-11-21-mircea-held', 1, 'main_event', 'Peso Leve · cinturão', 155, 'win', 2),
 ('jungle-fight-157-2026-11-28', 1, 'main_event', 'Peso Leve · disputa de cinturão', 155, 'win', 1),
-('one-samurai-6-2026-12-02-sawada-nikolakakos', 1, 'main_event', 'Peso Átomo feminino · disputa de cinturão', 115, null, null),
+('one-samurai-6-2026-12-02-sawada-nikolakakos', 1, 'main_event', 'Peso Átomo feminino · disputa de cinturão', 115, 'win', 1),
 ('ufc-fn-2026-12-05-adesanya-magomedov', 1, 'main_event', 'Peso Médio', 185, null, null),
 ('pfl-khobar-2026-12-11-zouad-diani', 1, 'main_event', 'Peso Meio-médio · final', 170, null, null),
 ('pfl-africa-kigali-2026-12-12-esperanca-samuel', 1, 'main_event', 'Peso Meio-médio · final', 170, null, null),
