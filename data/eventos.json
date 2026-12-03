@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-21",
+  "last_updated": "2026-12-03",
   "display_timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -85,7 +85,11 @@
               },
               "reach_in": 68
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         },
         {
           "order": 3,
@@ -115,7 +119,11 @@
               },
               "reach_in": 72
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         },
         {
           "order": 4,
@@ -145,7 +153,11 @@
               },
               "reach_in": 76
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         },
         {
           "order": 5,
@@ -175,7 +187,11 @@
               },
               "reach_in": 71
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         },
         {
           "order": 6,
@@ -205,7 +221,11 @@
               },
               "reach_in": 72
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         }
       ]
     },
@@ -292,7 +312,11 @@
               },
               "reach_in": 68
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         },
         {
           "order": 3,
@@ -322,7 +346,11 @@
               },
               "reach_in": 63
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         },
         {
           "order": 4,
@@ -352,7 +380,11 @@
               },
               "reach_in": 76
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         },
         {
           "order": 5,
@@ -382,7 +414,11 @@
               },
               "reach_in": 71.5
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         }
       ]
     },
@@ -464,7 +500,11 @@
               "record": null,
               "reach_in": null
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         },
         {
           "order": 3,
@@ -494,7 +534,11 @@
               },
               "reach_in": 67
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         },
         {
           "order": 4,
@@ -524,7 +568,11 @@
               },
               "reach_in": null
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         }
       ]
     },
@@ -587,7 +635,11 @@
               "nationality": "Indiano",
               "record": null
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         },
         {
           "order": 3,
@@ -605,7 +657,11 @@
               "nationality": "Polonesa",
               "record": null
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         },
         {
           "order": 4,
@@ -623,7 +679,11 @@
               "nationality": "Russo",
               "record": null
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         }
       ]
     },
@@ -698,7 +758,11 @@
               },
               "reach_in": 64
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         },
         {
           "order": 3,
@@ -728,7 +792,11 @@
               },
               "reach_in": 71
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         },
         {
           "order": 4,
@@ -758,7 +826,11 @@
               },
               "reach_in": 80
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         },
         {
           "order": 5,
@@ -788,7 +860,11 @@
               },
               "reach_in": 72
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         }
       ]
     },
@@ -926,7 +1002,11 @@
               },
               "reach_in": 69
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         },
         {
           "order": 3,
@@ -956,7 +1036,11 @@
               },
               "reach_in": 79
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         },
         {
           "order": 4,
@@ -986,7 +1070,11 @@
               },
               "reach_in": 81
             }
-          ]
+          ],
+          "result": {
+            "outcome": "draw",
+            "winner": null
+          }
         },
         {
           "order": 5,
@@ -1016,7 +1104,11 @@
               },
               "reach_in": 64
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         }
       ]
     },
@@ -1026,7 +1118,7 @@
       "organization": "ONE",
       "name": "ONE SAMURAI 5",
       "starts_at": "2026-11-18T08:30:00Z",
-      "status": "scheduled",
+      "status": "completed",
       "venue": {
         "name": "EBARA WAVE Arena Ota",
         "city": "Tóquio",
@@ -1053,7 +1145,11 @@
               "nationality": "Japonês",
               "record": null
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         }
       ]
     },
@@ -1063,7 +1159,7 @@
       "organization": "UFC",
       "name": "UFC Fight Night: Prochazka x Stirling",
       "starts_at": "2026-11-21T18:00:00Z",
-      "status": "scheduled",
+      "status": "completed",
       "venue": {
         "name": "ABHA Arena",
         "city": "Doha",
@@ -1108,7 +1204,11 @@
               },
               "reach_in": 79
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         }
       ]
     },
@@ -1118,7 +1218,7 @@
       "organization": "KSW",
       "name": "KSW 123: Mircea x Held",
       "starts_at": "2026-11-21T18:00:00Z",
-      "status": "scheduled",
+      "status": "completed",
       "venue": {
         "name": "Enea Arena",
         "city": "Szczecin",
@@ -1156,7 +1256,11 @@
               "nationality": "Polonês",
               "record": null
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         }
       ]
     },
@@ -1166,7 +1270,7 @@
       "organization": "JUNGLE",
       "name": "Jungle Fight 157",
       "starts_at": "2026-11-28T23:00:00Z",
-      "status": "scheduled",
+      "status": "completed",
       "venue": {
         "name": "SEST SENAT",
         "city": "Itajaí",
@@ -1199,7 +1303,11 @@
               "nationality": "Holandês",
               "record": null
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         }
       ]
     },
@@ -1209,7 +1317,7 @@
       "organization": "ONE",
       "name": "ONE SAMURAI 6",
       "starts_at": "2026-12-02T08:30:00Z",
-      "status": "scheduled",
+      "status": "completed",
       "venue": {
         "name": "Yokohama Buntai",
         "city": "Yokohama",
