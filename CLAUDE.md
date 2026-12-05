@@ -45,6 +45,7 @@ Site estático, gratuito e sem login que reúne a agenda dos próximos eventos d
 - scripts/validar.js: confere eventos.json e lutadores.json antes de cada commit
 - scripts/gerar-sql.js: gera supabase/dados.sql a partir dos JSON (MVP2)
 - scripts/coletor/ufc.js: coletor da UFC (MVP4). Lê a agenda oficial, compara com o eventos.json e, com --rascunho, gera rascunho dos eventos novos em scripts/coletor/saida/ (ignorada pelo Git)
+- scripts/coletor/simular-ufc.js: coletor da UFC em modo simulação (MVP4), só a luta principal; mostra o que seria enviado ao upsert_evento, sem gravar
 - scripts/coletor/aplicar-rascunho.js: aplica o rascunho no eventos.json e escreve o texto do Pull Request (MVP4)
 - .github/workflows/coletor-ufc.yml: GitHub Actions do coletor (MVP4). DESATIVADO e a ser removido: o stakeholder pediu Azure no lugar do Actions (veja a seção "MVP4")
 - supabase/schema.sql: tabelas e regras de segurança (RLS) do PostgreSQL (MVP2)
@@ -192,6 +193,13 @@ Decisões de 2026-12-03 (substituem, no que divergirem, o plano proposto acima):
 - Organizações: automatizar UFC primeiro, depois PFL, ONE e KSW. Jungle Fight fica fora por ora. O mantenedor leu os termos de uso e informou que permitem.
 - Azure: conta criada com crédito de teste de US$ 200 (cerca de 30 dias), assinatura "Azure subscription 1" ativa, orçamento com alerta de US$ 1 criado, Azure CLI instalado e az login feito. Nenhum recurso criado ainda.
 - Senha do papel coletor: ainda não definida (o papel está sem login). Definir só quando a Function existir, direto no SQL Editor e nas configurações dela.
+
+Decisões de 2026-12-05:
+- REGRA do coletor: ele trata SÓ A LUTA PRINCIPAL (a única que o site mostra), ou seja, a primeira da página do evento. As outras lutas são ignoradas; as já gravadas no banco ficam intocadas. Qualquer ampliação precisa ser avisada com destaque e aprovada pelo mantenedor antes.
+- Troca na luta principal gera o alerta luta_principal_divergente e nada muda nas lutas. Isso substitui a regra anterior de comparar o card inteiro.
+- Custo: opção escolhida é construir e testar dentro do crédito de teste e decidir sobre o pay-as-you-go antes de ele acabar. A franquia gratuita não inclui a conta de armazenamento, e depois do upgrade não existe limite de gasto.
+- scripts/coletor/simular-ufc.js monta os eventos da UFC e não grava nada (testado ao vivo e contra um Postgres local). Próximas etapas: senha do coletor e primeiro teste gravando; criar a Function; aviso por e-mail e pausa.
+- O supabase/coletor.sql mudou nesta data: precisa ser colado de novo no Supabase.
 
 Em aberto:
 1. Conferir na página oficial o que acontece com a assinatura e a Function quando o crédito de teste acabar, antes de criar recursos (precisa continuar gratuito).
