@@ -46,6 +46,7 @@ Site estático, gratuito e sem login que reúne a agenda dos próximos eventos d
 - scripts/gerar-sql.js: gera supabase/dados.sql a partir dos JSON (MVP2)
 - scripts/coletor/ufc.js: coletor da UFC (MVP4). Lê a agenda oficial, compara com o eventos.json e, com --rascunho, gera rascunho dos eventos novos em scripts/coletor/saida/ (ignorada pelo Git)
 - scripts/coletor/simular-ufc.js: coletor da UFC em modo simulação (MVP4), só a luta principal; mostra o que seria enviado ao upsert_evento, sem gravar
+- scripts/coletor/enviar-ufc.js: envia ao upsert_evento os eventos montados pela simulação; pede a senha do coletor no terminal e confirmação (MVP4)
 - scripts/coletor/aplicar-rascunho.js: aplica o rascunho no eventos.json e escreve o texto do Pull Request (MVP4)
 - .github/workflows/coletor-ufc.yml: GitHub Actions do coletor (MVP4). DESATIVADO e a ser removido: o stakeholder pediu Azure no lugar do Actions (veja a seção "MVP4")
 - supabase/schema.sql: tabelas e regras de segurança (RLS) do PostgreSQL (MVP2)
@@ -199,7 +200,10 @@ Decisões de 2026-12-05:
 - Troca na luta principal gera o alerta luta_principal_divergente e nada muda nas lutas. Isso substitui a regra anterior de comparar o card inteiro.
 - Custo: opção escolhida é construir e testar dentro do crédito de teste e decidir sobre o pay-as-you-go antes de ele acabar. A franquia gratuita não inclui a conta de armazenamento, e depois do upgrade não existe limite de gasto.
 - scripts/coletor/simular-ufc.js monta os eventos da UFC e não grava nada (testado ao vivo e contra um Postgres local). Próximas etapas: senha do coletor e primeiro teste gravando; criar a Function; aviso por e-mail e pausa.
-- O supabase/coletor.sql mudou nesta data: precisa ser colado de novo no Supabase.
+- O supabase/coletor.sql com a regra da luta principal já foi aplicado no Supabase, e a senha do papel coletor foi definida pelo mantenedor (só com ele).
+- PRIMEIRA GRAVAÇÃO feita em 2026-12-05 com scripts/coletor/enviar-ufc.js: 8 processados, 0 rejeitados (4 eventos novos da UFC, incluindo os 3 que estavam reservados e o UFC 337 sem card; horário de 06/02/2027 corrigido). A partir daqui o banco está à frente do eventos.json: NÃO colar o dados.sql.
+- Envio local: scripts/coletor/ tem package.json próprio (biblioteca pg; rodar npm install dentro da pasta) e supabase-ca.crt (certificado público do Supabase). Conexão pelo Session pooler com o usuário coletor.
+- Pendente: o UFC de 05/12 gerou o alerta luta_principal_divergente (banco: Adesanya x Magomedov; UFC: Adesanya x Kopylov), a resolver à mão.
 
 Em aberto:
 1. Conferir na página oficial o que acontece com a assinatura e a Function quando o crédito de teste acabar, antes de criar recursos (precisa continuar gratuito).
