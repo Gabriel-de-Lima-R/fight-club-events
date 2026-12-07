@@ -47,8 +47,9 @@ Site estático, gratuito e sem login que reúne a agenda dos próximos eventos d
 - scripts/coletor/ufc.js: coletor da UFC (MVP4). Lê a agenda oficial, compara com o eventos.json e, com --rascunho, gera rascunho dos eventos novos em scripts/coletor/saida/ (ignorada pelo Git)
 - scripts/coletor/simular-ufc.js: coletor da UFC em modo simulação (MVP4), só a luta principal; mostra o que seria enviado ao upsert_evento, sem gravar
 - scripts/coletor/enviar-ufc.js: envia ao upsert_evento os eventos montados pela simulação; pede a senha do coletor no terminal e confirmação (MVP4)
+- scripts/coletor/gravar.js: conexão com o papel coletor e envio ao upsert_evento (MVP4)
 - scripts/coletor/aplicar-rascunho.js: aplica o rascunho no eventos.json e escreve o texto do Pull Request (MVP4)
-- scripts/coletor/funcao/: Azure Function semanal (MVP4), por enquanto só em simulação. A pasta scripts/coletor/ é a raiz da Function (host.json, package.json, .funcignore)
+- scripts/coletor/funcao/: Azure Function semanal (MVP4), que simula por padrão. A pasta scripts/coletor/ é a raiz da Function (host.json, package.json, .funcignore)
 - .github/workflows/coletor-ufc.yml: GitHub Actions do coletor (MVP4). DESATIVADO e a ser removido: o stakeholder pediu Azure no lugar do Actions (veja a seção "MVP4")
 - supabase/schema.sql: tabelas e regras de segurança (RLS) do PostgreSQL (MVP2)
 - supabase/dados.sql: gerado, não editar à mão (MVP2)
@@ -211,6 +212,7 @@ Decisões de 2026-12-07:
 - Custo: plano Flex Consumption, região East US. A franquia cobre as execuções; a conta de armazenamento fica fora dela (estimativa de centavos de dólar por mês, sem garantia de teto). O mantenedor vai levar os pontos ao stakeholder. Nenhum recurso criado.
 - Stakeholder: o projeto precisa ser gratuito pelo menos durante a conta de teste (não fazer upgrade nesse período). Depois, ele avalia viabilizar US$ 1 e perguntou se dá para limitar a isso. Resposta: não há trava; pay-as-you-go não tem limite de gasto e o orçamento só avisa, com atraso de até cerca de um dia.
 - ONE: o coletor pega a luta principal DE MMA (a primeira de MMA do card, mesmo que a luta principal do evento seja de outra modalidade). Evento sem luta de MMA não é cadastrado.
+- A Function já sabe gravar (scripts/coletor/gravar.js, compartilhado com o enviar-ufc.js), DESLIGADA por padrão: só grava com a configuração COLETOR_GRAVAR=sim e a senha em COLETOR_SENHA. Para pausar, apagar COLETOR_GRAVAR. Falta o aviso por e-mail.
 
 Em aberto:
 1. Conferir na página oficial o que acontece com a assinatura e a Function quando o crédito de teste acabar, antes de criar recursos (precisa continuar gratuito).

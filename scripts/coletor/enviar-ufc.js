@@ -9,16 +9,9 @@
 const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
+const { CERTIFICADO, criarCliente, enviarEventos } = require('./gravar');
 
 const ENTRADA = path.join(__dirname, 'saida', 'eventos-ufc.json');
-// Certificado público do Supabase (painel: Database > Settings > SSL Configuration).
-const CERTIFICADO = path.join(__dirname, 'supabase-ca.crt');
-const CONEXAO = {
-  host: 'aws-1-us-west-2.pooler.supabase.com',
-  port: 5432,
-  database: 'postgres',
-  user: 'coletor.nrahgicoirktbgqpjmhu',
-};
 const HORAS_MAXIMAS = 24;
 
 function perguntar(texto, oculto = false) {
@@ -48,9 +41,8 @@ async function main() {
   const horas = (Date.now() - fs.statSync(ENTRADA).mtimeMs) / 3600000;
   if (horas > HORAS_MAXIMAS) falhar('A simulação tem mais de 24 horas. Rode simular-ufc.js de novo.');
 
-  let Client;
   try {
-    ({ Client } = require('pg'));
+    require.resolve('pg');
   } catch (e) {
     falhar('Biblioteca pg ausente. Rode "npm install" dentro da pasta scripts/coletor.');
   }
@@ -63,12 +55,7 @@ async function main() {
   }
 
   const senha = await perguntar('\nSenha do papel coletor (não aparece na tela): ', true);
-  const banco = new Client({
-    ...CONEXAO,
-    password: senha,
-    ssl: { ca: fs.readFileSync(CERTIFICADO, 'utf8') },
-    connectionTimeoutMillis: 20000,
-  });
+  const banco = criarCliente(senha);
   await banco.connect();
 
   try {
@@ -79,18 +66,9 @@ async function main() {
       console.log('Cancelado. Nada foi gravado.');
       return;
     }
-    let falhas = 0;
-    for (const e of eventos) {
-      try {
-        const r = await banco.query('select public.upsert_evento($1::jsonb) as r', [JSON.stringify(e)]);
-        console.log(`  ${e.id}: ${r.rows[0].r}`);
-      } catch (erro) {
-        falhas += 1;
-        console.log(`  ${e.id}: REJEITADO (${erro.message})`);
-      }
-    }
-    console.log(`\nFim. ${eventos.length - falhas} processado(s), ${falhas} rejeitado(s).`);
-    if (falhas) process.exitCode = 2;
+    const { rejeitados } = await enviarEventos(banco, eventos, console.log);
+    console.log(`\nFim. ${eventos.length - rejeitados} processado(s), ${rejeitados} rejeitado(s).`);
+    if (rejeitados) process.exitCode = 2;
   } finally {
     await banco.end();
   }
