@@ -247,14 +247,27 @@ function extrairDetalhe(html) {
 
   const classe = bloco.match(/c-listing-fight__class-text">([^<]*)</);
   const lutadores = [];
-  const re = /c-listing-fight__corner-name--(?:red|blue)"> ?<a href="[^"]*\/athlete\/([^"]+)"> ?<span class="c-listing-fight__corner-given-name">([^<]*)<\/span> ?<span class="c-listing-fight__corner-family-name">([^<]*)<\/span>/g;
+  // O nome vem separado em nome e sobrenome ou, em alguns lutadores, como texto único.
+  const re = /c-listing-fight__corner-name--(?:red|blue)"> ?<a href="[^"]*\/athlete\/([^"]+)"> ?([\s\S]*?)<\/a>/g;
   let m;
   while ((m = re.exec(bloco))) {
-    lutadores.push({ slug: m[1], nome: [limparTexto(m[2]), limparTexto(m[3])].filter(Boolean).join(' '), sobrenome: limparTexto(m[3]) });
+    const nome = limparTexto(m[2]);
+    const familia = m[2].match(/c-listing-fight__corner-family-name">([^<]*)</);
+    const sobrenome = familia ? limparTexto(familia[1]) : nome.split(' ').slice(1).join(' ') || nome;
+    if (nome) lutadores.push({ slug: m[1], nome, sobrenome });
   }
+
+  // Resultado da luta principal: os dois primeiros marcadores seguem a ordem dos lutadores.
+  const marcas = [...bloco.matchAll(/c-listing-fight__outcome--([\w-]+)/g)].slice(0, 2).map((x) => x[1]).join(' ');
+  const resultado = {
+    'win loss': { outcome: 'win', winner: 1 },
+    'loss win': { outcome: 'win', winner: 2 },
+    'draw draw': { outcome: 'draw', winner: null },
+  }[marcas] || null; // sem marcador, ou no contest: fica sem resultado
 
   return {
     nome,
+    resultado,
     transmissao_paramount: /Assista no Paramount\+/.test(limpo),
     categoria: classe ? limparTexto(classe[1]) : null,
     lutadores,
@@ -437,4 +450,7 @@ if (require.main === module) {
   });
 }
 
-module.exports = { extrairEventos, comparar, extrairDetalhe, extrairAtleta, montarRascunho, interpretarCategoria };
+module.exports = {
+  URL_LISTA, ESPERA_ENTRE_REQUISICOES_MS, baixar, esperar, semAcento, slugDoSourceUrl,
+  extrairEventos, comparar, extrairDetalhe, extrairAtleta, montarRascunho, interpretarCategoria,
+};

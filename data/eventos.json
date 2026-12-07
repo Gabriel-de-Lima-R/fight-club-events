@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03",
+  "last_updated": "2026-12-07",
   "display_timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -1356,9 +1356,9 @@
       "id": "ufc-fn-2026-12-05-adesanya-magomedov",
       "is_sample": false,
       "organization": "UFC",
-      "name": "UFC Fight Night: Adesanya x Magomedov",
+      "name": "UFC Fight Night: Adesanya x Kopylov",
       "starts_at": "2026-12-05T18:00:00Z",
-      "status": "scheduled",
+      "status": "completed",
       "venue": {
         "name": "The Venue",
         "city": "Riyadh",
@@ -1391,17 +1391,16 @@
               }
             },
             {
-              "fighter_id": "shara-magomedov",
-              "name": "Shara Magomedov",
+              "fighter_id": "roman-kopylov",
+              "name": "Roman Kopylov",
               "nationality": "Russo",
-              "record": {
-                "wins": 17,
-                "losses": 1,
-                "draws": 0,
-                "no_contests": null
-              }
+              "record": null
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         }
       ]
     },

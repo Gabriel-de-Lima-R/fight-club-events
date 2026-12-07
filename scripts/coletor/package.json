@@ -1,0 +1,8 @@
+{
+  "name": "fight-club-coletor",
+  "private": true,
+  "description": "Coletor de eventos do Fight Club (MVP4). Dependências isoladas do site, que continua sem etapa de build.",
+  "dependencies": {
+    "pg": "^8.11.0"
+  }
+}

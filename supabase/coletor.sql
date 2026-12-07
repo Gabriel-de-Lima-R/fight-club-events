@@ -3,8 +3,11 @@
 -- Pode ser rodado de novo sem perder dados.
 --
 -- Regra principal: o coletor NUNCA apaga nada. O que exigiria apagar ou sobrescrever
--- (luta que sumiu, troca de adversário, resultado diferente) vira um alerta em
--- coletor_alertas, para ser resolvido à mão.
+-- (troca na luta principal, resultado diferente) vira um alerta em coletor_alertas,
+-- para ser resolvido à mão.
+--
+-- O coletor trata SÓ A LUTA PRINCIPAL (a única que o site mostra). As outras lutas já
+-- gravadas no banco ficam como estão: não são comparadas, alteradas nem apagadas.
 --
 -- A senha do papel "coletor" NÃO fica neste arquivo. Depois de rodar, definir no SQL Editor
 -- (sem salvar a consulta):  alter role coletor with login password '...';
@@ -163,6 +166,9 @@ begin
   if jsonb_typeof(p->'fights') is distinct from 'array' then
     raise exception 'fights precisa ser uma lista';
   end if;
+  if jsonb_array_length(p->'fights') > 1 then
+    raise exception 'o coletor envia só a luta principal';
+  end if;
   for v_luta in select value from jsonb_array_elements(p->'fights') with ordinality order by ordinality loop
     v_pos := v_pos + 1;
     if (v_luta->>'order') is distinct from v_pos::text then
@@ -236,6 +242,8 @@ declare
   v_winner     smallint;
   v_invertida  boolean;
   v_conflito   boolean;
+  v_principal  boolean;
+  v_tem_lutas  boolean;
   v_alerta     boolean := false;
   v_encerrado  boolean;
   v_i          integer;
@@ -325,105 +333,98 @@ begin
     v_alerta := true;
   end loop;
 
-  -- Card: se alguma luta cadastrada não aparece com a mesma dupla (sumiu ou trocou
-  -- de adversário), nenhuma luta do evento é tocada.
-  select exists (
-    select 1 from public.fights f
-    where f.event_id = v_id
-      and not exists (
-        select 1 from jsonb_array_elements(p_evento->'fights') n
-        where public.coletor_dupla(n#>>'{fighters,0,name}', n#>>'{fighters,1,name}') = (
-          select public.coletor_dupla(min(l.name) filter (where l.position = 1),
-                                      min(l.name) filter (where l.position = 2))
-          from public.fight_fighters l where l.fight_id = f.id))
-  ) into v_conflito;
+  -- Só a luta principal (order 1). Se a fonte mostra outra dupla, ou nenhuma, nada
+  -- é alterado nas lutas e um alerta é criado.
+  v_luta := p_evento->'fights'->0;
+  v_tem_lutas := exists (select 1 from public.fights f where f.event_id = v_id);
+  select * into v_fight from public.fights f where f.event_id = v_id and f."order" = 1;
+  v_principal := found;
+
+  if v_luta is null then
+    v_conflito := v_tem_lutas;
+  elsif v_principal then
+    select public.coletor_dupla(v_luta#>>'{fighters,0,name}', v_luta#>>'{fighters,1,name}')
+           is distinct from public.coletor_dupla(min(l.name) filter (where l.position = 1),
+                                                 min(l.name) filter (where l.position = 2))
+      into v_conflito
+    from public.fight_fighters l where l.fight_id = v_fight.id;
+  else
+    v_conflito := v_tem_lutas;
+  end if;
 
   if v_conflito then
-    perform public.coletor_alertar(v_id, 'card_divergente',
-      'Há luta cadastrada que sumiu ou trocou de adversário na fonte. Nenhuma luta deste evento foi alterada.',
-      v_antes->'fights', p_evento->'fights');
+    perform public.coletor_alertar(v_id, 'luta_principal_divergente',
+      'A luta principal da fonte é diferente da cadastrada. Nenhuma luta foi alterada.',
+      v_antes->'fights'->0, p_evento->'fights'->0);
     v_alerta := true;
-  else
+  elsif v_luta is not null then
     v_encerrado := not v_novo and v_antigo.status = 'completed';
 
-    -- Libera as posições para reordenar sem repetir (event_id, order).
-    update public.fights set "order" = "order" + 1000 where event_id = v_id;
+    v_res := v_luta->'result';
+    v_outcome := v_res->>'outcome';
+    v_winner := (v_res->>'winner')::smallint;
 
-    for v_luta in select value from jsonb_array_elements(p_evento->'fights') loop
-      select f.* into v_fight from public.fights f
-      where f.event_id = v_id
-        and public.coletor_dupla(v_luta#>>'{fighters,0,name}', v_luta#>>'{fighters,1,name}') = (
-          select public.coletor_dupla(min(l.name) filter (where l.position = 1),
-                                      min(l.name) filter (where l.position = 2))
-          from public.fight_fighters l where l.fight_id = f.id);
+    if not v_principal then
+      insert into public.fights (event_id, "order", card_section, weight_class, weight_limit_lbs,
+                                 result_outcome, result_winner)
+      values (v_id, 1, 'main_event', v_luta->>'weight_class',
+              (v_luta->>'weight_limit_lbs')::numeric::integer, v_outcome, v_winner)
+      returning id into v_fight_id;
 
-      v_res := v_luta->'result';
-      v_outcome := v_res->>'outcome';
-      v_winner := (v_res->>'winner')::smallint;
-
-      if not found then
-        insert into public.fights (event_id, "order", card_section, weight_class, weight_limit_lbs,
-                                   result_outcome, result_winner)
-        values (v_id, (v_luta->>'order')::integer, v_luta->>'card_section', v_luta->>'weight_class',
-                (v_luta->>'weight_limit_lbs')::numeric::integer, v_outcome, v_winner)
-        returning id into v_fight_id;
-
-        for v_i in 1..2 loop
-          v_lutador := v_luta->'fighters'->(v_i - 1);
-          insert into public.fight_fighters (fight_id, fighter_id, position, name, nationality,
-                                             wins, losses, draws, no_contests, height_ft, reach_in)
-          values (v_fight_id,
-                  -- Reaproveita o cadastro (e a foto) só com nome idêntico e único.
-                  (select min(g.id) from public.fighters g
-                   where lower(g.name) = lower(btrim(v_lutador->>'name')) having count(*) = 1),
-                  v_i, btrim(v_lutador->>'name'), v_lutador->>'nationality',
-                  (v_lutador#>>'{record,wins}')::integer, (v_lutador#>>'{record,losses}')::integer,
-                  (v_lutador#>>'{record,draws}')::integer, (v_lutador#>>'{record,no_contests}')::integer,
-                  (v_lutador->>'height_ft')::numeric, (v_lutador->>'reach_in')::numeric);
-        end loop;
-      else
-        -- A fonte pode listar a dupla na ordem inversa: o vencedor acompanha a posição do banco.
-        select lower(l.name) <> lower(btrim(v_luta#>>'{fighters,0,name}')) into v_invertida
-        from public.fight_fighters l where l.fight_id = v_fight.id and l.position = 1;
-        if v_invertida and v_winner is not null then
-          v_winner := 3 - v_winner;
-        end if;
-
-        -- Resultado já gravado nunca é sobrescrito.
-        if v_fight.result_outcome is not null and v_outcome is not null
-           and (v_fight.result_outcome <> v_outcome or v_fight.result_winner is distinct from v_winner) then
-          perform public.coletor_alertar(v_id, 'resultado_divergente',
-            'A fonte mostra um resultado diferente do gravado. O gravado foi mantido.',
-            to_jsonb(v_fight) - 'order',
-            jsonb_build_object('fight', v_luta, 'winner_na_posicao_do_banco', v_winner));
-          v_alerta := true;
-        end if;
-
-        update public.fights set
-          "order"          = (v_luta->>'order')::integer,
-          card_section     = v_luta->>'card_section',
-          weight_class     = v_luta->>'weight_class',
-          weight_limit_lbs = (v_luta->>'weight_limit_lbs')::numeric::integer,
-          result_outcome   = coalesce(result_outcome, v_outcome),
-          result_winner    = case when result_outcome is null then v_winner else result_winner end
-        where id = v_fight.id;
-
-        -- O cartel é o daquele evento: depois da luta, não muda mais.
-        if not v_encerrado and v_fight.result_outcome is null and p_evento->>'status' = 'scheduled' then
-          for v_lutador in select value from jsonb_array_elements(v_luta->'fighters') loop
-            update public.fight_fighters set
-              nationality = coalesce(v_lutador->>'nationality', nationality),
-              wins        = coalesce((v_lutador#>>'{record,wins}')::integer, wins),
-              losses      = coalesce((v_lutador#>>'{record,losses}')::integer, losses),
-              draws       = coalesce((v_lutador#>>'{record,draws}')::integer, draws),
-              no_contests = coalesce((v_lutador#>>'{record,no_contests}')::integer, no_contests),
-              height_ft   = coalesce((v_lutador->>'height_ft')::numeric, height_ft),
-              reach_in    = coalesce((v_lutador->>'reach_in')::numeric, reach_in)
-            where fight_id = v_fight.id and lower(name) = lower(btrim(v_lutador->>'name'));
-          end loop;
-        end if;
+      for v_i in 1..2 loop
+        v_lutador := v_luta->'fighters'->(v_i - 1);
+        insert into public.fight_fighters (fight_id, fighter_id, position, name, nationality,
+                                           wins, losses, draws, no_contests, height_ft, reach_in)
+        values (v_fight_id,
+                -- Reaproveita o cadastro (e a foto) só com nome idêntico e único.
+                (select min(g.id) from public.fighters g
+                 where lower(g.name) = lower(btrim(v_lutador->>'name')) having count(*) = 1),
+                v_i, btrim(v_lutador->>'name'), v_lutador->>'nationality',
+                (v_lutador#>>'{record,wins}')::integer, (v_lutador#>>'{record,losses}')::integer,
+                (v_lutador#>>'{record,draws}')::integer, (v_lutador#>>'{record,no_contests}')::integer,
+                (v_lutador->>'height_ft')::numeric, (v_lutador->>'reach_in')::numeric);
+      end loop;
+    else
+      -- A fonte pode listar a dupla na ordem inversa: o vencedor acompanha a posição do banco.
+      select lower(l.name) <> lower(btrim(v_luta#>>'{fighters,0,name}')) into v_invertida
+      from public.fight_fighters l where l.fight_id = v_fight.id and l.position = 1;
+      if v_invertida and v_winner is not null then
+        v_winner := 3 - v_winner;
       end if;
-    end loop;
+
+      -- Resultado já gravado nunca é sobrescrito.
+      if v_fight.result_outcome is not null and v_outcome is not null
+         and (v_fight.result_outcome <> v_outcome or v_fight.result_winner is distinct from v_winner) then
+        perform public.coletor_alertar(v_id, 'resultado_divergente',
+          'A fonte mostra um resultado diferente do gravado. O gravado foi mantido.',
+          to_jsonb(v_fight) - 'order',
+          jsonb_build_object('fight', v_luta, 'winner_na_posicao_do_banco', v_winner));
+        v_alerta := true;
+      end if;
+
+      update public.fights set
+        card_section     = 'main_event',
+        weight_class     = v_luta->>'weight_class',
+        weight_limit_lbs = (v_luta->>'weight_limit_lbs')::numeric::integer,
+        result_outcome   = coalesce(result_outcome, v_outcome),
+        result_winner    = case when result_outcome is null then v_winner else result_winner end
+      where id = v_fight.id;
+
+      -- O cartel é o daquele evento: depois da luta, não muda mais.
+      if not v_encerrado and v_fight.result_outcome is null and p_evento->>'status' = 'scheduled' then
+        for v_lutador in select value from jsonb_array_elements(v_luta->'fighters') loop
+          update public.fight_fighters set
+            nationality = coalesce(v_lutador->>'nationality', nationality),
+            wins        = coalesce((v_lutador#>>'{record,wins}')::integer, wins),
+            losses      = coalesce((v_lutador#>>'{record,losses}')::integer, losses),
+            draws       = coalesce((v_lutador#>>'{record,draws}')::integer, draws),
+            no_contests = coalesce((v_lutador#>>'{record,no_contests}')::integer, no_contests),
+            height_ft   = coalesce((v_lutador->>'height_ft')::numeric, height_ft),
+            reach_in    = coalesce((v_lutador->>'reach_in')::numeric, reach_in)
+          where fight_id = v_fight.id and lower(name) = lower(btrim(v_lutador->>'name'));
+        end loop;
+      end if;
+    end if;
   end if;
 
   v_depois := public.coletor_retrato(v_id);

@@ -307,6 +307,17 @@
         "license_url": null,
         "source_url": null
       }
+    },
+    {
+      "id": "roman-kopylov",
+      "name": "Roman Kopylov",
+      "photo": {
+        "path": "images/lutadores/roman-kopylov.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
     }
   ]
 }
