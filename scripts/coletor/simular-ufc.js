@@ -13,16 +13,23 @@ const ufc = require('./ufc');
 
 const SAIDA = path.join(__dirname, 'saida', 'eventos-ufc.json');
 const APP_JS = path.join(__dirname, '..', '..', 'js', 'app.js');
-const ARQUIVO_LUTADORES = path.join(__dirname, '..', '..', 'data', 'lutadores.json');
 
 // Usa o mesmo endereço e a mesma chave pública (somente leitura) que o site.
-async function lerBanco() {
+// Na Azure o js/app.js não existe: os dois valores vêm das configurações da Function.
+function acessoPublico() {
+  const { SUPABASE_URL, SUPABASE_CHAVE_PUBLICA } = process.env;
+  if (SUPABASE_URL && SUPABASE_CHAVE_PUBLICA) return { url: SUPABASE_URL, chave: SUPABASE_CHAVE_PUBLICA };
   const app = fs.readFileSync(APP_JS, 'utf8');
-  const url = app.match(/SUPABASE_URL = '([^']+)'/)[1];
-  const chave = app.match(/SUPABASE_CHAVE_PUBLICA = '([^']+)'/)[1];
-  const consulta = 'select=*,event_broadcasts(*),fights(*,fight_fighters(*))&organization=eq.UFC';
+  return {
+    url: app.match(/SUPABASE_URL = '([^']+)'/)[1],
+    chave: app.match(/SUPABASE_CHAVE_PUBLICA = '([^']+)'/)[1],
+  };
+}
+
+async function lerBanco(caminho) {
+  const { url, chave } = acessoPublico();
   return new Promise((resolve, reject) => {
-    const req = https.get(`${url}/rest/v1/events?${consulta}`, { headers: { apikey: chave } }, (res) => {
+    const req = https.get(`${url}/rest/v1/${caminho}`, { headers: { apikey: chave } }, (res) => {
       const partes = [];
       res.on('data', (p) => partes.push(p));
       res.on('end', () => {
@@ -117,10 +124,11 @@ function descrever(evento, nosso) {
   return itens;
 }
 
-async function main() {
-  const banco = await lerBanco();
+// Monta os eventos como seriam enviados ao upsert_evento. Não grava nada.
+async function montarEventos(log = console.log) {
+  const banco = await lerBanco('events?select=*,event_broadcasts(*),fights(*,fight_fighters(*))&organization=eq.UFC');
   const porSlug = new Map(banco.map((e) => [ufc.slugDoSourceUrl(e.source_url), e]));
-  const idsCadastrados = new Set(JSON.parse(fs.readFileSync(ARQUIVO_LUTADORES, 'utf8')).fighters.map((f) => f.id));
+  const idsCadastrados = new Set((await lerBanco('fighters?select=id')).map((f) => f.id));
 
   // Respeita o crawl-delay do robots.txt da UFC entre todas as requisições.
   let primeira = true;
@@ -159,21 +167,30 @@ async function main() {
       }
       montados.push(evento);
       const itens = descrever(evento, nosso);
-      console.log(`${evento.id}: ${itens.length ? '' : 'sem mudança'}`);
-      itens.forEach((i) => console.log(`    ${i}`));
+      log(`${evento.id}: ${itens.length ? '' : 'sem mudança'}`);
+      itens.forEach((i) => log(`    ${i}`));
     } catch (erro) {
       falhas.push(site.slug);
-      console.log(`${site.slug}: FALHOU (${erro.message})`);
+      log(`${site.slug}: FALHOU (${erro.message})`);
     }
   }
 
+  return { montados, falhas };
+}
+
+async function main() {
+  const { montados, falhas } = await montarEventos();
   fs.mkdirSync(path.dirname(SAIDA), { recursive: true });
   fs.writeFileSync(SAIDA, JSON.stringify(montados, null, 2) + '\n');
   console.log(`\nSIMULAÇÃO: ${montados.length} evento(s) montado(s), ${falhas.length} falha(s). Nada foi gravado no banco.`);
   if (falhas.length) process.exitCode = 2;
 }
 
-main().catch((erro) => {
-  console.error('Falha na simulação:', erro.message);
-  process.exit(2);
-});
+if (require.main === module) {
+  main().catch((erro) => {
+    console.error('Falha na simulação:', erro.message);
+    process.exit(2);
+  });
+}
+
+module.exports = { montarEventos };

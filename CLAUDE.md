@@ -48,6 +48,7 @@ Site estático, gratuito e sem login que reúne a agenda dos próximos eventos d
 - scripts/coletor/simular-ufc.js: coletor da UFC em modo simulação (MVP4), só a luta principal; mostra o que seria enviado ao upsert_evento, sem gravar
 - scripts/coletor/enviar-ufc.js: envia ao upsert_evento os eventos montados pela simulação; pede a senha do coletor no terminal e confirmação (MVP4)
 - scripts/coletor/aplicar-rascunho.js: aplica o rascunho no eventos.json e escreve o texto do Pull Request (MVP4)
+- scripts/coletor/funcao/: Azure Function semanal (MVP4), por enquanto só em simulação. A pasta scripts/coletor/ é a raiz da Function (host.json, package.json, .funcignore)
 - .github/workflows/coletor-ufc.yml: GitHub Actions do coletor (MVP4). DESATIVADO e a ser removido: o stakeholder pediu Azure no lugar do Actions (veja a seção "MVP4")
 - supabase/schema.sql: tabelas e regras de segurança (RLS) do PostgreSQL (MVP2)
 - supabase/dados.sql: gerado, não editar à mão (MVP2)
@@ -204,6 +205,10 @@ Decisões de 2026-12-05:
 - PRIMEIRA GRAVAÇÃO feita em 2026-12-05 com scripts/coletor/enviar-ufc.js: 8 processados, 0 rejeitados (4 eventos novos da UFC, incluindo os 3 que estavam reservados e o UFC 337 sem card; horário de 06/02/2027 corrigido). A partir daqui o banco está à frente do eventos.json: NÃO colar o dados.sql.
 - Envio local: scripts/coletor/ tem package.json próprio (biblioteca pg; rodar npm install dentro da pasta) e supabase-ca.crt (certificado público do Supabase). Conexão pelo Session pooler com o usuário coletor.
 - Pendente: o UFC de 05/12 gerou o alerta luta_principal_divergente (banco: Adesanya x Magomedov; UFC: Adesanya x Kopylov), a resolver à mão.
+
+Decisões de 2026-12-07:
+- Function semanal escrita (segundas, 12:00 UTC), SÓ SIMULAÇÃO, testada no computador chamando o código direto (2 min, 0 falhas). Falta testar dentro do runtime da Azure (exige Node 18+ e Azure Functions Core Tools; o computador tem Node 16).
+- Custo: plano Flex Consumption, região East US. A franquia cobre as execuções; a conta de armazenamento fica fora dela (estimativa de centavos de dólar por mês, sem garantia de teto). O mantenedor vai levar os pontos ao stakeholder. Nenhum recurso criado.
 
 Em aberto:
 1. Conferir na página oficial o que acontece com a assinatura e a Function quando o crédito de teste acabar, antes de criar recursos (precisa continuar gratuito).

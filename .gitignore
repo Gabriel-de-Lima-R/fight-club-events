@@ -40,3 +40,6 @@ scripts/coletor/saida/
 
 # Configurações locais do Claude Code
 .claude/settings.local.json
+
+# Configurações locais da Function (podem conter senha)
+local.settings.json
