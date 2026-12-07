@@ -209,6 +209,7 @@ Decisões de 2026-12-05:
 Decisões de 2026-12-07:
 - Function semanal escrita (segundas, 12:00 UTC), SÓ SIMULAÇÃO, testada no computador chamando o código direto (2 min, 0 falhas). Falta testar dentro do runtime da Azure (exige Node 18+ e Azure Functions Core Tools; o computador tem Node 16).
 - Custo: plano Flex Consumption, região East US. A franquia cobre as execuções; a conta de armazenamento fica fora dela (estimativa de centavos de dólar por mês, sem garantia de teto). O mantenedor vai levar os pontos ao stakeholder. Nenhum recurso criado.
+- Stakeholder: o projeto precisa ser gratuito pelo menos durante a conta de teste (não fazer upgrade nesse período). Depois, ele avalia viabilizar US$ 1 e perguntou se dá para limitar a isso. Resposta: não há trava; pay-as-you-go não tem limite de gasto e o orçamento só avisa, com atraso de até cerca de um dia.
 
 Em aberto:
 1. Conferir na página oficial o que acontece com a assinatura e a Function quando o crédito de teste acabar, antes de criar recursos (precisa continuar gratuito).
