@@ -213,10 +213,13 @@ Decisões de 2026-12-07:
 - Stakeholder: o projeto precisa ser gratuito pelo menos durante a conta de teste (não fazer upgrade nesse período). Depois, ele avalia viabilizar US$ 1 e perguntou se dá para limitar a isso. Resposta: não há trava; pay-as-you-go não tem limite de gasto e o orçamento só avisa, com atraso de até cerca de um dia.
 - ONE: o coletor pega a luta principal DE MMA (a primeira de MMA do card, mesmo que a luta principal do evento seja de outra modalidade). Evento sem luta de MMA não é cadastrado.
 - A Function já sabe gravar (scripts/coletor/gravar.js, compartilhado com o enviar-ufc.js), DESLIGADA por padrão: só grava com a configuração COLETOR_GRAVAR=sim e a senha em COLETOR_SENHA. Para pausar, apagar COLETOR_GRAVAR. Falta o aviso por e-mail.
+- RECURSOS CRIADOS na Azure (East US), no crédito de teste com limite de gasto ligado: grupo rg-fight-club, armazenamento stfightclube5e31f, Function Flex (Node 22, 512 MB) func-fightclub-coletor-e5e31f e o Application Insights dela. Apagar o grupo remove tudo.
+- Publicada com a gravação DESLIGADA e testada na Azure: 8 eventos, 0 falhas, 123 s (a UFC aceitou o acesso). Agenda: segundas 12:00 UTC.
+- Publicar de novo: zip com host.json, package.json, package-lock.json, ufc.js, simular-ufc.js, gravar.js, supabase-ca.crt e funcao/, enviado com az functionapp deployment source config-zip --build-remote true.
 
 Em aberto:
-1. Conferir na página oficial o que acontece com a assinatura e a Function quando o crédito de teste acabar, antes de criar recursos (precisa continuar gratuito).
-2. Escrever a Function (Timer Trigger) e o aviso por e-mail dos alertas, conferindo o custo antes.
+1. Medir o custo real depois de cerca de uma semana e decidir o que fazer antes do fim do teste (por volta de 02/01/2027).
+2. Ligar a gravação na Function e criar o aviso por e-mail dos alertas, conferindo o custo antes.
 3. Definir como trazer para o eventos.json os eventos que só existirem no banco.
 
 ## Fora dos MVPs (não implementar sem pedido)
