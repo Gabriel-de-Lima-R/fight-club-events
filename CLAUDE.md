@@ -216,10 +216,12 @@ Decisões de 2026-12-07:
 - RECURSOS CRIADOS na Azure (East US), no crédito de teste com limite de gasto ligado: grupo rg-fight-club, armazenamento stfightclube5e31f, Function Flex (Node 22, 512 MB) func-fightclub-coletor-e5e31f e o Application Insights dela. Apagar o grupo remove tudo.
 - Publicada com a gravação DESLIGADA e testada na Azure: 8 eventos, 0 falhas, 123 s (a UFC aceitou o acesso). Agenda: segundas 12:00 UTC.
 - Publicar de novo: zip com host.json, package.json, package-lock.json, ufc.js, simular-ufc.js, gravar.js, supabase-ca.crt e funcao/, enviado com az functionapp deployment source config-zip --build-remote true.
+- 2026-12-10: GRAVAÇÃO LIGADA na Azure e testada (8 processados, 0 rejeitados; inseriu ufc-fn-2027-02-27). COLETOR_GRAVAR precisa ser exatamente "sim" em minúsculas; editar pelo portal com a página desatualizada já regravou "SIM" por cima.
+- Pendente: evento sem card é gravado com o nome "UFC Fight Night: TBD x TBD"; corrigir no coletor.
 
 Em aberto:
 1. Medir o custo real depois de cerca de uma semana e decidir o que fazer antes do fim do teste (por volta de 02/01/2027).
-2. Ligar a gravação na Function e criar o aviso por e-mail dos alertas, conferindo o custo antes.
+2. Criar o aviso por e-mail dos alertas, conferindo o custo antes.
 3. Definir como trazer para o eventos.json os eventos que só existirem no banco.
 
 ## Fora dos MVPs (não implementar sem pedido)
