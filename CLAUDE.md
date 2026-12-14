@@ -217,7 +217,8 @@ Decisões de 2026-12-07:
 - Publicada com a gravação DESLIGADA e testada na Azure: 8 eventos, 0 falhas, 123 s (a UFC aceitou o acesso). Agenda: segundas 12:00 UTC.
 - Publicar de novo: zip com host.json, package.json, package-lock.json, ufc.js, simular-ufc.js, gravar.js, supabase-ca.crt e funcao/, enviado com az functionapp deployment source config-zip --build-remote true.
 - 2026-12-10: GRAVAÇÃO LIGADA na Azure e testada (8 processados, 0 rejeitados; inseriu ufc-fn-2027-02-27). COLETOR_GRAVAR precisa ser exatamente "sim" em minúsculas; editar pelo portal com a página desatualizada já regravou "SIM" por cima.
-- Pendente: evento sem card é gravado com o nome "UFC Fight Night: TBD x TBD"; corrigir no coletor.
+- 2026-12-14: a Function rodou sozinha na segunda (9h de Brasília) e gravou 9 eventos. Custo medido até 14/12: R$ 0,22, quase tudo leituras do armazenamento (cerca de R$ 0,04 por dia, mesmo sem execução; não depende da gravação).
+- Evento sem card é gravado como "UFC Fight Night" (sem "TBD x TBD"); quando o card sai, o nome provisório é trocado pelo título da página. Nome conferido à mão é mantido.
 
 Em aberto:
 1. Medir o custo real depois de cerca de uma semana e decidir o que fazer antes do fim do teste (por volta de 02/01/2027).

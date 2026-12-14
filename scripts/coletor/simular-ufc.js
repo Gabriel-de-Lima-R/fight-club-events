@@ -45,6 +45,17 @@ async function lerBanco(caminho) {
 const utc = (data) => new Date(data).toISOString().replace('.000Z', 'Z');
 const chaveNome = (nome) => ufc.semAcento(nome).replace(/[^a-z0-9]+/g, '');
 
+// Evento sem card: a UFC chama de "UFC Fight Night: TBD x TBD". Guardamos só "UFC Fight Night".
+const temTbd = (nome) => /\bTBD\b/i.test(nome || '');
+const semTbd = (nome) => nome.replace(/:\s*TBD\s*x\s*TBD\s*$/i, '');
+
+// Nome provisório (sem card) é trocado pelo da página quando o card sai. Nome conferido à mão é mantido.
+function nomeAtualizado(nosso, detalhe) {
+  const provisorio = temTbd(nosso.name) || nosso.name === 'UFC Fight Night';
+  if (!provisorio) return nosso.name;
+  return detalhe.nome && !temTbd(detalhe.nome) ? detalhe.nome : semTbd(nosso.name);
+}
+
 function lutaPrincipal(evento) {
   const luta = evento.fights.find((f) => f.order === 1);
   return luta ? { ...luta, lutadores: [...luta.fight_fighters].sort((a, b) => a.position - b.position) } : null;
@@ -96,7 +107,7 @@ function atualizarExistente(site, detalhe, nosso) {
     id: nosso.id,
     is_sample: false,
     organization: 'UFC',
-    name: nosso.name,
+    name: nomeAtualizado(nosso, detalhe),
     starts_at: site.starts_at,
     status: detalhe.resultado ? 'completed' : nosso.status,
     venue: { name: mesmoLocal ? nosso.venue_name : site.venue, city: nosso.venue_city, country: nosso.venue_country },
@@ -111,12 +122,15 @@ function descrever(evento, nosso) {
   const dupla = (l) => l.map((x) => x.name).join(' x ');
   if (!nosso) return [`NOVO: ${luta ? dupla(luta.fighters) : 'card a anunciar'} em ${evento.starts_at}`];
   const itens = [];
+  if (nosso.name !== evento.name) itens.push(`nome: "${nosso.name}" -> "${evento.name}"`);
   if (utc(nosso.starts_at) !== evento.starts_at) itens.push(`data/hora: ${utc(nosso.starts_at)} -> ${evento.starts_at}`);
   if (nosso.venue_name !== evento.venue.name) itens.push(`local: ${nosso.venue_name} -> ${evento.venue.name}`);
   if (nosso.status !== evento.status) itens.push(`status: ${nosso.status} -> ${evento.status}`);
   const principal = lutaPrincipal(nosso);
   const chaves = (l) => l.map((x) => chaveNome(x.name)).sort().join('|');
-  if ((luta ? chaves(luta.fighters) : '') !== (principal ? chaves(principal.lutadores) : '')) {
+  if (luta && !principal) {
+    itens.push(`card anunciado: ${dupla(luta.fighters)}`);
+  } else if ((luta ? chaves(luta.fighters) : '') !== (principal ? chaves(principal.lutadores) : '')) {
     itens.push(`ALERTA, luta principal diferente (nada muda nas lutas): banco "${principal ? dupla(principal.lutadores) : 'sem luta'}", UFC "${luta ? dupla(luta.fighters) : 'a definir'}"`);
   } else if (luta && luta.result && !principal.result_outcome) {
     itens.push(`resultado: ${luta.result.outcome === 'draw' ? 'empate' : `venceu ${luta.fighters[luta.result.winner - 1].name}`}`);
@@ -159,7 +173,10 @@ async function montarEventos(log = console.log) {
         const atletas = {};
         for (const l of detalhe.lutadores) atletas[l.slug] = ufc.extrairAtleta(await pegar(`https://www.ufc.com.br/athlete/${l.slug}`));
         evento = ufc.montarRascunho(site, detalhe, atletas, idsCadastrados).evento;
-        if (aDefinir) evento.fights = [];
+        if (aDefinir) {
+          evento.fights = [];
+          evento.name = semTbd(evento.name);
+        }
         else Object.assign(evento.fights[0], (({ weight_class, weight_limit_lbs }) => ({ weight_class, weight_limit_lbs }))(categoriaNova(detalhe)));
       }
       if (evento.fights[0] && typeof evento.fights[0].weight_limit_lbs !== 'number') {
