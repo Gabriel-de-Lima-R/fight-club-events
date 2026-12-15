@@ -1421,19 +1421,17 @@
         {
           "order": 1,
           "card_section": "main_event",
-          "weight_class": "Peso Átomo feminino · disputa de cinturão",
-          "weight_limit_lbs": 115,
+          "weight_class": "Peso Palha",
+          "weight_limit_lbs": 125,
           "fighters": [
             {
-              "fighter_id": "chihiro-sawada",
-              "name": "Chihiro Sawada",
-              "nationality": "Japonesa",
+              "name": "Hiroba Minowa",
+              "nationality": null,
               "record": null
             },
             {
-              "fighter_id": "anastasia-nikolakakos",
-              "name": "Anastasia Nikolakakos",
-              "nationality": "Canadense",
+              "name": "Fabio Henrique",
+              "nationality": null,
               "record": null
             }
           ],
