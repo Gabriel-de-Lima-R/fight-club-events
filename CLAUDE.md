@@ -48,6 +48,8 @@ Site estático, gratuito e sem login que reúne a agenda dos próximos eventos d
 - scripts/coletor/simular-ufc.js: coletor da UFC em modo simulação (MVP4), só a luta principal; mostra o que seria enviado ao upsert_evento, sem gravar
 - scripts/coletor/enviar-ufc.js: envia ao upsert_evento os eventos montados pela simulação; pede a senha do coletor no terminal e confirmação (MVP4)
 - scripts/coletor/gravar.js: conexão com o papel coletor e envio ao upsert_evento (MVP4)
+- scripts/coletor/comum.js: leitura do banco pela API pública e utilidades usadas pelos coletores (MVP4)
+- scripts/coletor/pfl.js: coletor da PFL em modo simulação (MVP4), só a luta principal; ainda NÃO está na Function
 - scripts/coletor/aplicar-rascunho.js: aplica o rascunho no eventos.json e escreve o texto do Pull Request (MVP4)
 - scripts/coletor/funcao/: Azure Function semanal (MVP4), que simula por padrão. A pasta scripts/coletor/ é a raiz da Function (host.json, package.json, .funcignore)
 - .github/workflows/coletor-ufc.yml: GitHub Actions do coletor (MVP4). DESATIVADO e a ser removido: o stakeholder pediu Azure no lugar do Actions (veja a seção "MVP4")
@@ -219,6 +221,7 @@ Decisões de 2026-12-07:
 - 2026-12-10: GRAVAÇÃO LIGADA na Azure e testada (8 processados, 0 rejeitados; inseriu ufc-fn-2027-02-27). COLETOR_GRAVAR precisa ser exatamente "sim" em minúsculas; editar pelo portal com a página desatualizada já regravou "SIM" por cima.
 - 2026-12-14: a Function rodou sozinha na segunda (9h de Brasília) e gravou 9 eventos. Custo medido até 14/12: R$ 0,22, quase tudo leituras do armazenamento (cerca de R$ 0,04 por dia, mesmo sem execução; não depende da gravação).
 - Evento sem card é gravado como "UFC Fight Night" (sem "TBD x TBD"); quando o card sai, o nome provisório é trocado pelo título da página. Nome conferido à mão é mantido.
+- PFL (2026-12-14, só simulação, fora da Function): a fonte aberta (pflmma.com/events, página do evento e do lutador) traz nome, local, horário, luta principal (1º par do JSON-LD, na ordem do card), cartel, envergadura e divisão. NÃO traz resultado, cinturão nem nacionalidade (o card completo vem de /ajax/, proibido pelo robots.txt, e não é usado): esses ficam manuais ou null. Horário de meia-noite no JSON-LD é marcador vazio e é ignorado. Evento da PFL que a lista marca como VIEW RESULTS e está agendado no banco passa a encerrado (sem resultado).
 
 Em aberto:
 1. Medir o custo real depois de cerca de uma semana e decidir o que fazer antes do fim do teste (por volta de 02/01/2027).

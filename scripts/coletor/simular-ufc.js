@@ -8,42 +8,10 @@
 
 const fs = require('fs');
 const path = require('path');
-const https = require('https');
 const ufc = require('./ufc');
+const { lerBanco, utc, chaveNome, lutaPrincipal } = require('./comum');
 
 const SAIDA = path.join(__dirname, 'saida', 'eventos-ufc.json');
-const APP_JS = path.join(__dirname, '..', '..', 'js', 'app.js');
-
-// Usa o mesmo endereço e a mesma chave pública (somente leitura) que o site.
-// Na Azure o js/app.js não existe: os dois valores vêm das configurações da Function.
-function acessoPublico() {
-  const { SUPABASE_URL, SUPABASE_CHAVE_PUBLICA } = process.env;
-  if (SUPABASE_URL && SUPABASE_CHAVE_PUBLICA) return { url: SUPABASE_URL, chave: SUPABASE_CHAVE_PUBLICA };
-  const app = fs.readFileSync(APP_JS, 'utf8');
-  return {
-    url: app.match(/SUPABASE_URL = '([^']+)'/)[1],
-    chave: app.match(/SUPABASE_CHAVE_PUBLICA = '([^']+)'/)[1],
-  };
-}
-
-async function lerBanco(caminho) {
-  const { url, chave } = acessoPublico();
-  return new Promise((resolve, reject) => {
-    const req = https.get(`${url}/rest/v1/${caminho}`, { headers: { apikey: chave } }, (res) => {
-      const partes = [];
-      res.on('data', (p) => partes.push(p));
-      res.on('end', () => {
-        if (res.statusCode !== 200) return reject(new Error(`Supabase HTTP ${res.statusCode}`));
-        resolve(JSON.parse(Buffer.concat(partes).toString('utf8')));
-      });
-    });
-    req.setTimeout(20000, () => req.destroy(new Error('Tempo esgotado ao ler o Supabase')));
-    req.on('error', reject);
-  });
-}
-
-const utc = (data) => new Date(data).toISOString().replace('.000Z', 'Z');
-const chaveNome = (nome) => ufc.semAcento(nome).replace(/[^a-z0-9]+/g, '');
 
 // Evento sem card: a UFC chama de "UFC Fight Night: TBD x TBD". Guardamos só "UFC Fight Night".
 const temTbd = (nome) => /\bTBD\b/i.test(nome || '');
@@ -54,11 +22,6 @@ function nomeAtualizado(nosso, detalhe) {
   const provisorio = temTbd(nosso.name) || nosso.name === 'UFC Fight Night';
   if (!provisorio) return nosso.name;
   return detalhe.nome && !temTbd(detalhe.nome) ? detalhe.nome : semTbd(nosso.name);
-}
-
-function lutaPrincipal(evento) {
-  const luta = evento.fights.find((f) => f.order === 1);
-  return luta ? { ...luta, lutadores: [...luta.fight_fighters].sort((a, b) => a.position - b.position) } : null;
 }
 
 // Evento já cadastrado precisa ser lido? Futuro ainda aberto, ou passado sem resultado.
