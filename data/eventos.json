@@ -1312,6 +1312,98 @@
       ]
     },
     {
+      "id": "jungle-fight-158-2026-12-12",
+      "is_sample": false,
+      "organization": "JUNGLE",
+      "name": "Jungle Fight 158",
+      "starts_at": "2026-12-12T23:00:00Z",
+      "status": "completed",
+      "venue": {
+        "name": "Riocentro",
+        "city": "Rio de Janeiro",
+        "country": "Brasil"
+      },
+      "broadcast": [
+        {
+          "name": "TV Globo",
+          "type": "tv",
+          "url": null
+        },
+        {
+          "name": "SporTV",
+          "type": "tv",
+          "url": null
+        }
+      ],
+      "source_url": "https://junglefc.com.br/",
+      "fights": [
+        {
+          "order": 1,
+          "card_section": "main_event",
+          "weight_class": "Peso Pesado · disputa de cinturão",
+          "weight_limit_lbs": 265,
+          "fighters": [
+            {
+              "name": "Wesley Alec",
+              "nationality": "Brasileiro",
+              "record": null
+            },
+            {
+              "name": "Vinicius Moreira",
+              "nationality": "Brasileiro",
+              "record": null
+            }
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "jungle-fight-159-2026-12-19",
+      "is_sample": false,
+      "organization": "JUNGLE",
+      "name": "Jungle Fight 159",
+      "starts_at": "2026-12-19T23:00:00Z",
+      "status": "scheduled",
+      "venue": {
+        "name": "Ginásio do Ibirapuera",
+        "city": "São Paulo",
+        "country": "Brasil"
+      },
+      "broadcast": [
+        {
+          "name": "SporTV",
+          "type": "tv",
+          "url": null
+        }
+      ],
+      "source_url": "https://junglefc.com.br/",
+      "fights": [
+        {
+          "order": 1,
+          "card_section": "main_event",
+          "weight_class": "Peso Pena · disputa de cinturão",
+          "weight_limit_lbs": 145,
+          "fighters": [
+            {
+              "name": "Emerson Apache",
+              "nationality": "Brasileiro",
+              "record": null
+            },
+            {
+              "name": "Alan Adler",
+              "nationality": "Brasileiro",
+              "record": null
+            }
+          ],
+          "result": null
+        }
+      ]
+    },
+    {
       "id": "one-samurai-6-2026-12-02-sawada-nikolakakos",
       "is_sample": false,
       "organization": "ONE",
