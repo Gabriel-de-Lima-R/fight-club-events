@@ -50,7 +50,7 @@ Site estático, gratuito e sem login que reúne a agenda dos próximos eventos d
 - scripts/coletor/gravar.js: conexão com o papel coletor e envio ao upsert_evento (MVP4)
 - scripts/coletor/comum.js: leitura do banco pela API pública e utilidades usadas pelos coletores (MVP4)
 - scripts/coletor/pfl.js: coletor da PFL (MVP4), só a luta principal; roda na Function junto com a UFC
-- scripts/coletor/one.js: coletor da ONE (MVP4), só a luta principal de MMA; ainda NÃO está na Function
+- scripts/coletor/one.js: coletor da ONE (MVP4), só a luta principal de MMA; roda na Function junto com UFC e PFL
 - scripts/coletor/aplicar-rascunho.js: aplica o rascunho no eventos.json e escreve o texto do Pull Request (MVP4)
 - scripts/coletor/funcao/: Azure Function semanal (MVP4), que simula por padrão. A pasta scripts/coletor/ é a raiz da Function (host.json, package.json, .funcignore)
 - .github/workflows/coletor-ufc.yml: GitHub Actions do coletor (MVP4). DESATIVADO e a ser removido: o stakeholder pediu Azure no lugar do Actions (veja a seção "MVP4")
@@ -227,11 +227,23 @@ Decisões de 2026-12-07:
 - Decisão do mantenedor (2026-12-15): NÃO haverá job diário de resultados. O job semanal já grava os resultados dos eventos que passaram (atraso de até 7 dias; hoje só a UFC tem resultado na fonte aberta). ONE e KSW: investigar as fontes antes de construir. Custo: conferir e levar ao stakeholder antes de 02/01.
 - Decisão do mantenedor (2026-12-15): o aviso por e-mail por falha da Function NÃO será feito (o stakeholder não achou interessante).
 - ONE (2026-12-15, só simulação): a fonte aberta traz lista, horário em UTC, local, card com a modalidade de cada luta e o RESULTADO (selo WIN). Não traz cartel nem nacionalidade (null). Regra: evento cadastrado mantém a luta cadastrada se ela ainda estiver no card; evento novo usa a primeira luta de MMA; evento sem MMA não é cadastrado. Strawweight e Flyweight exigem o gênero pela biografia do lutador (se não for claro, o evento falha em vez de gravar errado). Atenção: no cadastro manual do ONE Samurai 6 a luta principal (Sawada x Nikolakakos) não aparece no card da página.
+- 2026-12-15: a ONE entrou na Function (UFC, PFL e ONE na mesma execução semanal, com falha isolada por organização). Testada na Azure com gravação ligada: 11 processados, 0 rejeitados, 184 s; inseriu o ONE Samurai 7 (16/01/2027, Kholmirzaev x Wakamatsu, Peso Mosca, disputa de cinturão). ONE Fight Night 51 e ONE 174 ainda sem card de MMA: entram sozinhos quando houver. Falta só a KSW para as 4 organizações automatizadas (Jungle Fight segue manual).
 
 Em aberto:
 1. Medir o custo real depois de cerca de uma semana e decidir o que fazer antes do fim do teste (por volta de 02/01/2027).
-2. Incluir a ONE na Function (depois de aprovado) e investigar a KSW.
+2. Investigar a KSW e incluí-la na Function.
 3. Definir como trazer para o eventos.json os eventos que só existirem no banco.
+
+### Próximos passos (retomar em 2026-12-16)
+
+1. KSW: investigar a fonte aberta (robots.txt, lista de eventos, página do evento, resultado), como foi feito com PFL e ONE. NÃO usar /apiksw (o robots.txt do KSW bloqueia). Construir kswmma.com em modo simulação (scripts/coletor/ksw.js, reaproveitando scripts/coletor/comum.js), testar com páginas salvas e ao vivo, e só depois pedir aprovação para incluir na Function.
+2. Custo: levar ao stakeholder os números medidos (R$ 0,22 até 14/12, quase tudo leituras do armazenamento, cerca de R$ 0,04 por dia, projeção perto de R$ 1,20 por mês, ou cerca de US$ 0,20) e a resposta sobre o pay-as-you-go. O teste da Azure acaba por volta de 02/01/2027; sem upgrade a automação para (o site continua no ar, com dados manuais). Conferir no portal (Cost Management + Billing, Budgets) se o orçamento de US$ 1 tem alerta em 50%.
+3. Conferir o cadastro manual do ONE Samurai 6: a luta principal cadastrada (Sawada x Nikolakakos) não aparece no card da página da ONE. Conferir também se Abevi x Dzhabrailov é mesmo a principal de MMA do ONE Fight Night 50 (a primeira de MMA da página é Cesar x Anh Do).
+4. Definir como trazer para o eventos.json o que só existe no banco (resultado do UFC 335, encerramento de PFL Khobar e Kigali, eventos novos da UFC e da ONE). Hoje o validador avisa sobre eventos agendados que já passaram e sobre last_updated antigo. Lembrete: NÃO colar o dados.sql no Supabase.
+5. Resultados da PFL (Khobar e Kigali) e cinturão/nacionalidade da PFL: continuam manuais (a fonte aberta não traz).
+6. Atualizar docs/arquitetura.md com a Azure Function, o Application Insights e o fluxo do coletor (regra do MVP3: atualizar os diagramas quando o fluxo dos dados muda).
+7. Arrumação, com aprovação: remover .github/workflows/coletor-ufc.yml (chore:) e levar a develop para a main (a main ainda não tem o código da PFL, da ONE nem as últimas mudanças da Function; o site não é afetado, pois a Function é publicada pela linha de comando).
+8. Lembretes de operação: publicar a Function de novo = zip com host.json, package.json, package-lock.json, ufc.js, simular-ufc.js, gravar.js, comum.js, pfl.js, one.js e funcao/ (incluir ksw.js quando existir), enviado com az functionapp deployment source config-zip --build-remote true. No portal, COLETOR_GRAVAR deve ser exatamente "sim"; atualizar a página (F5) antes de editar as variáveis.
 
 ## Fora dos MVPs (não implementar sem pedido)
 

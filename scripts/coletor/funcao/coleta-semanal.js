@@ -1,4 +1,4 @@
-// Trabalho feito pela Function semanal (MVP4): UFC e PFL, uma organização por vez.
+// Trabalho feito pela Function semanal (MVP4): UFC, PFL e ONE, uma organização por vez.
 // Só grava no banco se a configuração COLETOR_GRAVAR for exatamente "sim". Sem ela, apenas simula.
 // Para pausar: apagar COLETOR_GRAVAR nas configurações da Function
 // (ou, no Supabase: alter role coletor with nologin;).
@@ -8,11 +8,13 @@
 
 const ufc = require('../simular-ufc');
 const pfl = require('../pfl');
+const one = require('../one');
 const gravacao = require('../gravar');
 
 const ORGANIZACOES = [
   { nome: 'UFC', montar: ufc.montarEventos },
   { nome: 'PFL', montar: pfl.montarEventos },
+  { nome: 'ONE', montar: one.montarEventos },
 ];
 
 // O segundo parâmetro existe para testar sem acessar os sites nem o banco.
