@@ -51,6 +51,7 @@ Site estático, gratuito e sem login que reúne a agenda dos próximos eventos d
 - scripts/coletor/comum.js: leitura do banco pela API pública e utilidades usadas pelos coletores (MVP4)
 - scripts/coletor/pfl.js: coletor da PFL (MVP4), só a luta principal; roda na Function junto com a UFC
 - scripts/coletor/one.js: coletor da ONE (MVP4), só a luta principal de MMA; roda na Function junto com UFC e PFL
+- scripts/coletor/ksw.js: coletor da KSW (MVP4), só a luta principal, só com o sobrenome dos lutadores e sem resultado; SÓ SIMULAÇÃO, ainda fora da Function
 - scripts/coletor/aplicar-rascunho.js: aplica o rascunho no eventos.json e escreve o texto do Pull Request (MVP4)
 - scripts/coletor/funcao/: Azure Function semanal (MVP4), que simula por padrão. A pasta scripts/coletor/ é a raiz da Function (host.json, package.json, .funcignore)
 - .github/workflows/coletor-ufc.yml: GitHub Actions do coletor (MVP4). DESATIVADO e a ser removido: o stakeholder pediu Azure no lugar do Actions (veja a seção "MVP4")
