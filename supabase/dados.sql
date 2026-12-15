@@ -54,14 +54,22 @@ insert into public.events (id, is_sample, organization, name, starts_at, status,
 ('jungle-fight-159-2026-12-19', false, 'JUNGLE', 'Jungle Fight 159', '2026-12-19T23:00:00Z', 'scheduled', 'Ginásio do Ibirapuera', 'São Paulo', 'Brasil', 'https://junglefc.com.br/'),
 ('one-samurai-6-2026-12-02-sawada-nikolakakos', false, 'ONE', 'ONE SAMURAI 6', '2026-12-02T08:30:00Z', 'completed', 'Yokohama Buntai', 'Yokohama', 'Japão', 'https://www.onefc.com/events/one-samurai-6/'),
 ('ufc-fn-2026-12-05-adesanya-magomedov', false, 'UFC', 'UFC Fight Night: Adesanya x Kopylov', '2026-12-05T18:00:00Z', 'completed', 'The Venue', 'Riyadh', 'Arábia Saudita', 'https://www.ufc.com.br/event/ufc-fight-night-december-05-2026'),
-('pfl-khobar-2026-12-11-zouad-diani', false, 'PFL', 'PFL Khobar', '2026-12-11T15:00:00Z', 'scheduled', 'Dhahran Expo', 'Khobar', 'Arábia Saudita', 'https://pflmma.com/event/pflmena-12'),
-('pfl-africa-kigali-2026-12-12-esperanca-samuel', false, 'PFL', 'PFL Africa: Kigali', '2026-12-12T16:00:00Z', 'scheduled', 'BK Arena', 'Kigali', 'Ruanda', 'https://pflmma.com/event/pfl-africa-kigali-2026'),
-('ufc-335-2026-12-12-oliveira-lopes', false, 'UFC', 'UFC 335: Oliveira x Lopes', '2026-12-13T02:00:00Z', 'scheduled', 'T-Mobile Arena', 'Las Vegas', 'Estados Unidos', 'https://www.ufc.com.br/event/ufc-335'),
+('pfl-khobar-2026-12-11-zouad-diani', false, 'PFL', 'PFL Khobar', '2026-12-11T15:00:00Z', 'completed', 'Dhahran Expo', 'Khobar', 'Arábia Saudita', 'https://pflmma.com/event/pflmena-12'),
+('pfl-africa-kigali-2026-12-12-esperanca-samuel', false, 'PFL', 'PFL Africa: Kigali', '2026-12-12T16:00:00Z', 'completed', 'BK Arena', 'Kigali', 'Ruanda', 'https://pflmma.com/event/pfl-africa-kigali-2026'),
+('ufc-335-2026-12-12-oliveira-lopes', false, 'UFC', 'UFC 335: Oliveira x Lopes', '2026-12-13T02:00:00Z', 'completed', 'T-Mobile Arena', 'Las Vegas', 'Estados Unidos', 'https://www.ufc.com.br/event/ufc-335'),
 ('one-fn50-2026-12-18-abevi-dzhabrailov', false, 'ONE', 'ONE Fight Night 50', '2026-12-19T02:00:00Z', 'scheduled', 'Lumpinee Stadium', 'Bangkok', 'Tailândia', 'https://www.onefc.com/events/onefightnight50/'),
 ('ksw-124-2026-12-19-pawlak-kuberski', false, 'KSW', 'KSW 124: Pawlak x Kuberski', '2026-12-19T18:00:00Z', 'scheduled', 'PreZero Arena', 'Gliwice', 'Polônia', 'https://www.kswmma.com/gala/xtb-ksw-124'),
 ('pfl-lyon-2026-12-19-lapilus-mckee', false, 'PFL', 'PFL Lyon', '2026-12-19T20:00:00Z', 'scheduled', 'LDLC Arena', 'Lyon', 'França', 'https://pflmma.com/event/pfl-lyon-2026'),
-('ufc-336-2027-01-30-van-kape', false, 'UFC', 'UFC 336: Van x Kape', '2027-01-31T02:00:00Z', 'scheduled', 'Scotiabank Arena', 'Toronto', 'Canadá', 'https://www.ufc.com.br/event/ufc-336'),
-('ufc-fn-2027-02-06-salkilld-saint-denis', false, 'UFC', 'UFC Fight Night: Salkilld x Saint Denis', '2027-02-06T22:00:00Z', 'scheduled', 'Afterpay Arena', 'Sydney', 'Austrália', 'https://www.ufc.com.br/event/ufc-fight-night-february-06-2027');
+('ufc-336-2027-01-30-van-kape', false, 'UFC', 'UFC 336: Van x Kape', '2027-01-31T01:00:00Z', 'scheduled', 'Scotiabank Arena', 'Toronto', 'Canadá', 'https://www.ufc.com.br/event/ufc-336'),
+('ufc-fn-2027-02-06-salkilld-saint-denis', false, 'UFC', 'UFC Fight Night: Salkilld x Saint Denis', '2027-02-07T01:00:00Z', 'scheduled', 'Afterpay Arena', 'Sydney', 'Austrália', 'https://www.ufc.com.br/event/ufc-fight-night-february-06-2027'),
+('one-samurai-7-2027-01-16-kholmirzaev-wakamatsu', false, 'ONE', 'ONE SAMURAI 7', '2027-01-16T08:30:00Z', 'scheduled', 'EBARA WAVE Arena Ota', 'Tóquio', 'Japão', 'https://www.onefc.com/events/one-samurai-7/'),
+('ufc-fn-2027-01-16-rodriguez-garcia', false, 'UFC', 'UFC Dallas: Rodriguez x Garcia', '2027-01-17T01:00:00Z', 'scheduled', 'American Airlines Center', 'Dallas', 'Estados Unidos', 'https://www.ufc.com.br/event/ufc-fight-night-january-16-2027'),
+('ksw-125-2027-01-23-lesko-rozanski', false, 'KSW', 'KSW 125: Leśko x Różański', '2027-01-23T18:00:00Z', 'scheduled', 'ATM Studio', 'Warszawa', 'Polônia', 'https://www.kswmma.com/en/event/ksw-125'),
+('ufc-fn-2027-01-23-brady-bonfim', false, 'UFC', 'UFC Fight Night: Bonfim x Brady', '2027-01-24T01:00:00Z', 'scheduled', 'Meta APEX', 'Las Vegas', 'Estados Unidos', 'https://www.ufc.com.br/event/ufc-fight-night-january-23-2027'),
+('ufc-fn-2027-02-13-pyfer-nickal', false, 'UFC', 'UFC Fight Night: Pyfer x Nickal', '2027-02-14T01:00:00Z', 'scheduled', 'Rocket Arena', 'Cleveland', 'Estados Unidos', 'https://www.ufc.com.br/event/ufc-fight-night-february-13-2027'),
+('ufc-337-2027-02-20', false, 'UFC', 'UFC 337', '2027-02-21T01:00:00Z', 'scheduled', 'Kia Center', 'Orlando', 'Estados Unidos', 'https://www.ufc.com.br/event/ufc-337'),
+('ufc-fn-2027-02-27', false, 'UFC', 'UFC Fight Night', '2027-02-28T01:00:00Z', 'scheduled', 'Meta APEX', 'Las Vegas', 'Estados Unidos', 'https://www.ufc.com.br/event/ufc-fight-night-february-27-2027'),
+('ufc-fn-2027-03-06', false, 'UFC', 'UFC Fight Night', '2027-03-07T01:00:00Z', 'scheduled', 'Meta APEX', 'Las Vegas', 'Estados Unidos', 'https://www.ufc.com.br/event/ufc-fight-night-march-06-2027');
 
 insert into public.event_broadcasts (event_id, name, type, url) values
 ('ufc-edmonton-2026-10-17-buckley-malott', 'Paramount+', 'streaming', null),
@@ -82,7 +90,15 @@ insert into public.event_broadcasts (event_id, name, type, url) values
 ('ksw-124-2026-12-19-pawlak-kuberski', 'KSWTV', 'streaming', 'https://kswtv.com/'),
 ('ksw-124-2026-12-19-pawlak-kuberski', 'Canal+', 'tv', null),
 ('ufc-336-2027-01-30-van-kape', 'Paramount+', 'streaming', null),
-('ufc-fn-2027-02-06-salkilld-saint-denis', 'Paramount+', 'streaming', null);
+('ufc-fn-2027-02-06-salkilld-saint-denis', 'Paramount+', 'streaming', null),
+('ufc-fn-2027-01-16-rodriguez-garcia', 'Paramount+', 'streaming', null),
+('ksw-125-2027-01-23-lesko-rozanski', 'KSWTV', 'streaming', 'https://kswtv.com/'),
+('ksw-125-2027-01-23-lesko-rozanski', 'Canal+', 'tv', null),
+('ufc-fn-2027-01-23-brady-bonfim', 'Paramount+', 'streaming', null),
+('ufc-fn-2027-02-13-pyfer-nickal', 'Paramount+', 'streaming', null),
+('ufc-337-2027-02-20', 'Paramount+', 'streaming', null),
+('ufc-fn-2027-02-27', 'Paramount+', 'streaming', null),
+('ufc-fn-2027-03-06', 'Paramount+', 'streaming', null);
 
 insert into public.fights (event_id, "order", card_section, weight_class, weight_limit_lbs, result_outcome, result_winner) values
 ('ufc-edmonton-2026-10-17-buckley-malott', 1, 'main_event', 'Peso Meio-médio', 170, 'win', 2),
@@ -125,13 +141,19 @@ insert into public.fights (event_id, "order", card_section, weight_class, weight
 ('ufc-fn-2026-12-05-adesanya-magomedov', 1, 'main_event', 'Peso Médio', 185, 'win', 2),
 ('pfl-khobar-2026-12-11-zouad-diani', 1, 'main_event', 'Peso Meio-médio · final', 170, null, null),
 ('pfl-africa-kigali-2026-12-12-esperanca-samuel', 1, 'main_event', 'Peso Meio-médio · final', 170, null, null),
-('ufc-335-2026-12-12-oliveira-lopes', 1, 'main_event', 'Peso Leve', 155, null, null),
+('ufc-335-2026-12-12-oliveira-lopes', 1, 'main_event', 'Peso Leve', 155, 'win', 2),
 ('one-fn50-2026-12-18-abevi-dzhabrailov', 1, 'main_event', 'Peso Meio-médio', 185, null, null),
 ('ksw-124-2026-12-19-pawlak-kuberski', 1, 'main_event', 'Peso Médio · cinturão', 185, null, null),
 ('pfl-lyon-2026-12-19-lapilus-mckee', 1, 'main_event', 'Peso Galo · disputa de cinturão', 135, null, null),
 ('ufc-336-2027-01-30-van-kape', 1, 'main_event', 'Peso Mosca · disputa de cinturão', 125, null, null),
 ('ufc-336-2027-01-30-van-kape', 2, 'co_main', 'Peso Meio-médio · disputa de cinturão interino', 170, null, null),
-('ufc-fn-2027-02-06-salkilld-saint-denis', 1, 'main_event', 'Peso Leve', 155, null, null);
+('ufc-fn-2027-02-06-salkilld-saint-denis', 1, 'main_event', 'Peso Leve', 155, null, null),
+('one-samurai-7-2027-01-16-kholmirzaev-wakamatsu', 1, 'main_event', 'Peso Mosca · disputa de cinturão', 135, null, null),
+('ufc-fn-2027-01-16-rodriguez-garcia', 1, 'main_event', 'Peso Pena', 145, null, null),
+('ksw-125-2027-01-23-lesko-rozanski', 1, 'main_event', 'Peso Leve · cinturão', 155, null, null),
+('ufc-fn-2027-01-23-brady-bonfim', 1, 'main_event', 'Peso Meio-médio', 170, null, null),
+('ufc-fn-2027-02-13-pyfer-nickal', 1, 'main_event', 'Peso Médio', 185, null, null),
+('ufc-337-2027-02-20', 1, 'main_event', 'Peso Médio · disputa de cinturão', 185, null, null);
 
 insert into public.fight_fighters (fight_id, fighter_id, position, name, nationality, wins, losses, draws, no_contests, height_ft, reach_in) values
 ((select id from public.fights where event_id = 'ufc-edmonton-2026-10-17-buckley-malott' and "order" = 1), null, 1, 'Joaquin Buckley', 'Estadunidense', 21, 8, 0, null, null, 76),
@@ -227,6 +249,18 @@ insert into public.fight_fighters (fight_id, fighter_id, position, name, nationa
 ((select id from public.fights where event_id = 'ufc-336-2027-01-30-van-kape' and "order" = 2), null, 1, 'Carlos Prates', 'Brasileiro', 24, 7, 0, null, null, null),
 ((select id from public.fights where event_id = 'ufc-336-2027-01-30-van-kape' and "order" = 2), null, 2, 'Michael Morales', 'Equatoriano', 19, 0, 0, null, null, null),
 ((select id from public.fights where event_id = 'ufc-fn-2027-02-06-salkilld-saint-denis' and "order" = 1), 'quillan-salkilld', 1, 'Quillan Salkilld', 'Australiano', 13, 1, 0, null, null, null),
-((select id from public.fights where event_id = 'ufc-fn-2027-02-06-salkilld-saint-denis' and "order" = 1), 'benoit-saint-denis', 2, 'Benoit Saint Denis', 'Francês', 17, 4, 0, null, null, null);
+((select id from public.fights where event_id = 'ufc-fn-2027-02-06-salkilld-saint-denis' and "order" = 1), 'benoit-saint-denis', 2, 'Benoit Saint Denis', 'Francês', 17, 4, 0, null, null, null),
+((select id from public.fights where event_id = 'one-samurai-7-2027-01-16-kholmirzaev-wakamatsu' and "order" = 1), null, 1, 'Avazbek Kholmirzaev', null, null, null, null, null, null, null),
+((select id from public.fights where event_id = 'one-samurai-7-2027-01-16-kholmirzaev-wakamatsu' and "order" = 1), null, 2, 'Yuya Wakamatsu', null, null, null, null, null, null, null),
+((select id from public.fights where event_id = 'ufc-fn-2027-01-16-rodriguez-garcia' and "order" = 1), null, 1, 'Yair Rodriguez', null, 21, 5, 0, null, null, 71),
+((select id from public.fights where event_id = 'ufc-fn-2027-01-16-rodriguez-garcia' and "order" = 1), null, 2, 'Steve Garcia', null, 19, 6, 0, null, null, 75),
+((select id from public.fights where event_id = 'ksw-125-2027-01-23-lesko-rozanski' and "order" = 1), null, 1, 'Bartosz Leśko', null, null, null, null, null, null, null),
+((select id from public.fights where event_id = 'ksw-125-2027-01-23-lesko-rozanski' and "order" = 1), null, 2, 'Maciej Różański', null, null, null, null, null, null, null),
+((select id from public.fights where event_id = 'ufc-fn-2027-01-23-brady-bonfim' and "order" = 1), null, 1, 'Sean Brady', null, 19, 2, 0, null, null, 72),
+((select id from public.fights where event_id = 'ufc-fn-2027-01-23-brady-bonfim' and "order" = 1), null, 2, 'Gabriel Bonfim', null, 20, 1, 0, null, null, 72.5),
+((select id from public.fights where event_id = 'ufc-fn-2027-02-13-pyfer-nickal' and "order" = 1), null, 1, 'Joe Pyfer', null, 16, 3, 0, null, null, 75),
+((select id from public.fights where event_id = 'ufc-fn-2027-02-13-pyfer-nickal' and "order" = 1), null, 2, 'Bo Nickal', null, 9, 1, 0, null, null, 76),
+((select id from public.fights where event_id = 'ufc-337-2027-02-20' and "order" = 1), null, 1, 'Sean Strickland', null, null, null, null, null, null, null),
+((select id from public.fights where event_id = 'ufc-337-2027-02-20' and "order" = 1), null, 2, 'Nassourdine Imavov', null, null, null, null, null, null, null);
 
 commit;
