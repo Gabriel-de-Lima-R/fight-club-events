@@ -7,9 +7,12 @@
 //   - página do evento /en/event/<slug>: nome, título da luta principal (ex.: "KSW LIGHTWEIGHT TITLE"),
 //     os dois SOBRENOMES da luta principal, data e hora LOCAL, local ("Arena, Cidade") e os botões de transmissão
 //
-// REGRA (mantenedor, 2026-12-15): o coletor trata SÓ A LUTA PRINCIPAL e os lutadores ficam só com o SOBRENOME,
-// como a página mostra. Não existem na fonte aberta (ficam null): nome completo, cartel e nacionalidade.
-// O RESULTADO também fica de fora: só sairia do perfil do lutador, que exigiria o nome completo.
+// REGRA (mantenedor, 2026-12-15): o coletor trata SÓ A LUTA PRINCIPAL. A página do evento traz só os SOBRENOMES;
+// o nome completo e o RESULTADO vêm do perfil do lutador (/en/fighter/<slug>), achado pelo sitemap-fighters.xml:
+//   - o sobrenome precisa casar com um único perfil que tenha ESTA luta (número do evento) no histórico;
+//     se casar com nenhum ou com mais de um, o evento FALHA em vez de gravar o lutador errado
+//   - resultado: o histórico diz "<vencedor> by <método>"; empate só quando diz claramente; no contest = sem resultado
+// Não existem na fonte aberta (ficam null): cartel e nacionalidade.
 // Evento já cadastrado: nome, local e transmissões conferidos à mão são mantidos; só data/hora e status são atualizados.
 
 const fs = require('fs');
@@ -19,6 +22,9 @@ const { lerBanco, esperar, utc, semAcento, chaveNome, lutaPrincipal } = require(
 
 const URL_LISTA = 'https://www.kswmma.com/en/events';
 const URL_EVENTO = 'https://www.kswmma.com/en/event/';
+const URL_SITEMAP = 'https://www.kswmma.com/sitemap-fighters.xml';
+const URL_LUTADOR = 'https://www.kswmma.com/en/fighter/';
+const MAX_CANDIDATOS = 6; // sobrenome comum demais (mais perfis que isso) faz o evento falhar
 const SAIDA = path.join(__dirname, 'saida', 'eventos-ksw.json');
 const ESPERA_MS = 6000; // o robots.txt da KSW não pede espera; mantemos uma pausa educada
 const MARGEM_ENCERRAR_MS = 6 * 60 * 60 * 1000; // evento só passa a encerrado 6 h depois do início
@@ -139,13 +145,81 @@ function transmissoes(botoes) {
   });
 }
 
+
+// ---------- perfil do lutador ----------
+
+// Perfil: nome completo (og:title) e histórico. Cada luta do histórico tem o rótulo "XTB KSW 123, 21.11.2026" e o
+// texto do resultado ("Marcin Held by unanimous decision ..."; vazio se a luta ainda não aconteceu).
+function extrairPerfil(html) {
+  const nome = html.match(/property="og:title"\s+content="([^"]+)"/) || html.match(/og:title"\s*content="([^"]+)"/);
+  if (!nome) throw new Error('perfil do lutador fora do formato esperado');
+  const lutas = [];
+  for (const cartao of html.split('<div class="col-12 col-xl-6 mb-4">').slice(1)) {
+    const rotulo = cartao.match(/<p class="text-uppercase">\s*([^<]*?)\s*<\/p>/);
+    const numero = rotulo && rotulo[1].match(/KSW\s*(\d+)/i);
+    if (!numero) continue; // luta de outro evento (ex.: KSW EPIC, sem número)
+    const texto = cartao.match(/<\/p>\s*<\/div>\s*<div>\s*<p>\s*([^<]*?)\s*<\/p>/);
+    lutas.push({ numero: Number(numero[1]), texto: texto ? decodificar(texto[1]) : '' });
+  }
+  return { nome: decodificar(nome[1]), lutas };
+}
+
+// Resultado a partir do texto do histórico, na ordem [nomeA, nomeB]. Qualquer dúvida: null (sem resultado).
+function lerResultado(texto, nomes) {
+  if (!texto || /no contest/i.test(texto)) return null;
+  const venceu = texto.match(/^(.+?)\s+by\s+/i);
+  if (venceu) {
+    const quem = chaveNome(venceu[1]);
+    const posicao = nomes.map(chaveNome).indexOf(quem);
+    return posicao < 0 ? null : { outcome: 'win', winner: posicao + 1 };
+  }
+  if (/^draw\b|\b(majority|split|unanimous)? ?draw\b/i.test(texto) && !/\bby\b/i.test(texto)) return { outcome: 'draw', winner: null };
+  return null;
+}
+
+// Cria o "resolvedor" de uma execução: guarda o sitemap e os perfis já lidos para não buscar duas vezes.
+function criarResolvedor(pegar) {
+  let slugs = null;
+  const perfis = new Map();
+  const perfil = async (slug) => {
+    if (!perfis.has(slug)) perfis.set(slug, extrairPerfil(await pegar(`${URL_LUTADOR}${slug}`)));
+    return perfis.get(slug);
+  };
+  return async function resolver(sobrenome, numeroEvento) {
+    if (!slugs) slugs = [...(await pegar(URL_SITEMAP)).matchAll(/\/en\/fighter\/([a-z0-9-]+)<\/loc>/g)].map((m) => m[1]);
+    const fim = slugTexto(sobrenome);
+    const candidatos = slugs.filter((s) => s === fim || s.endsWith(`-${fim}`));
+    if (candidatos.length === 0) throw new Error(`lutador "${sobrenome}" não encontrado no sitemap da KSW`);
+    if (candidatos.length > MAX_CANDIDATOS) throw new Error(`sobrenome "${sobrenome}" comum demais (${candidatos.length} perfis): conferir à mão`);
+    const certos = [];
+    for (const slug of candidatos) {
+      const p = await perfil(slug);
+      const luta = p.lutas.find((l) => l.numero === numeroEvento);
+      if (luta) certos.push({ nome: p.nome, texto: luta.texto });
+    }
+    if (certos.length !== 1) throw new Error(`sobrenome "${sobrenome}": ${certos.length} perfis com o KSW ${numeroEvento} no histórico, esperava 1: conferir à mão`);
+    return certos[0];
+  };
+}
+
+// Resolve os dois lutadores da luta principal: nomes completos e resultado (na ordem da página).
+async function resolverLuta(d, numero, resolver) {
+  const [a, b] = [await resolver(d.sobrenomes[0], numero), await resolver(d.sobrenomes[1], numero)];
+  const nomes = [a.nome, b.nome];
+  // Os dois perfis contam a mesma luta; se divergirem sobre o vencedor, fica sem resultado.
+  const ra = lerResultado(a.texto, nomes);
+  const rb = lerResultado(b.texto, nomes);
+  const igual = ra && rb && ra.outcome === rb.outcome && ra.winner === rb.winner;
+  return { nomes, result: igual ? ra : null };
+}
+
 // ---------- montagem dos eventos ----------
 
 const numeroDoSlug = (texto) => {
   const m = typeof texto === 'string' && texto.match(/ksw-(\d+)/i);
   return m ? Number(m[1]) : null;
 };
-const slugTexto = (texto) => semAcento(texto).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const slugTexto = (texto) => semAcento(texto).replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const dataEmBrasilia = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso));
 const sobrenomeDe = (nome) => chaveNome(String(nome).trim().split(/\s+/).pop());
 
@@ -173,13 +247,16 @@ function montarLuta(d) {
   };
 }
 
-function montarNovo(slug, d) {
+async function montarNovo(slug, d, resolver) {
   const { venue, fuso } = interpretarLocal(d.local);
   const luta = montarLuta(d);
   const starts_at = localParaUtc(d.local_data, fuso);
   const numero = numeroDoSlug(slug) || numeroDoSlug(d.nome);
   if (!numero) throw new Error(`número do evento não encontrado em "${slug}"`);
-  const [a, b] = luta.fighters.map((f) => f.name);
+  const [a, b] = luta.fighters.map((f) => f.name); // sobrenomes, para o nome e o id do evento
+  const { nomes, result } = await resolverLuta(d, numero, resolver);
+  luta.fighters = nomes.map((nome) => ({ name: nome, nationality: null, record: null }));
+  luta.result = result;
   return {
     // Mesmo padrão dos ids cadastrados à mão (ex.: ksw-124-2026-12-19-pawlak-kuberski).
     id: [`ksw-${numero}`, dataEmBrasilia(starts_at), slugTexto(a), slugTexto(b)].join('-'),
@@ -187,12 +264,21 @@ function montarNovo(slug, d) {
     organization: 'KSW',
     name: `KSW ${numero}: ${a} x ${b}`,
     starts_at,
-    status: 'scheduled',
+    status: result ? 'completed' : 'scheduled',
     venue,
     broadcast: transmissoes(d.botoes),
     source_url: `${URL_EVENTO}${slug}`,
     fights: [luta],
   };
+}
+
+// O resultado vem na ordem da página; o banco pode ter os lutadores em outra ordem (e só com o sobrenome).
+// Casa pelo sobrenome; se não casar com segurança, sem resultado.
+function resultadoNaOrdemDoBanco(result, nomes, principal) {
+  if (!result || result.outcome === 'draw') return result;
+  const dele = sobrenomeDe(nomes[result.winner - 1]);
+  const posicoes = principal.lutadores.map((l, i) => (sobrenomeDe(l.name) === dele ? i + 1 : 0)).filter(Boolean);
+  return posicoes.length === 1 ? { outcome: 'win', winner: posicoes[0] } : null;
 }
 
 function lutaDoBanco(principal) {
@@ -207,20 +293,28 @@ function lutaDoBanco(principal) {
 }
 
 // Evento já cadastrado: nome, local, transmissões e lutadores conferidos à mão são mantidos.
-function montarExistente(nosso, d, agora) {
+async function montarExistente(nosso, d, agora, resolver) {
   const principal = lutaPrincipal(nosso);
   const fights = principal ? [lutaDoBanco(principal)] : [];
   if (principal && d.sobrenomes.length === 2) {
     const nossos = principal.lutadores.map((l) => sobrenomeDe(l.name)).sort().join('|');
     const daPagina = d.sobrenomes.map(sobrenomeDe).sort().join('|');
-    // Luta principal diferente: manda a da página (só com sobrenome) e o banco só gera o alerta.
-    if (nossos !== daPagina) fights[0].fighters = d.sobrenomes.map((s) => ({ name: arrumarCaixa(s), nationality: null, record: null }));
+    const numero = numeroDoSlug(nosso.source_url) || numeroDoSlug(nosso.id);
+    if (nossos !== daPagina) {
+      // Luta principal diferente: manda a da página (nomes completos) e o banco só gera o alerta.
+      const { nomes } = await resolverLuta(d, numero, resolver);
+      fights[0].fighters = nomes.map((nome) => ({ name: nome, nationality: null, record: null }));
+    } else if (new Date(localParaUtc(d.local_data, interpretarLocal(d.local).fuso)).getTime() < agora && !principal.result_outcome) {
+      // Evento já começou e a luta ainda não tem resultado: procura nos perfis. O vencedor vai na ordem do banco.
+      const { nomes, result } = await resolverLuta(d, numero, resolver);
+      fights[0].result = resultadoNaOrdemDoBanco(result, nomes, principal);
+    }
   }
   const { fuso } = interpretarLocal(d.local);
   const starts_at = localParaUtc(d.local_data, fuso);
   let status = nosso.status;
-  // Evento que já passou e ainda estava agendado passa a encerrado (sem resultado: a fonte aberta não dá sem o nome completo).
-  if (status === 'scheduled' && new Date(starts_at).getTime() + MARGEM_ENCERRAR_MS < agora) status = 'completed';
+  // Evento que já passou (ou já tem resultado) e ainda estava agendado passa a encerrado.
+  if (status === 'scheduled' && (fights[0] && fights[0].result || new Date(starts_at).getTime() + MARGEM_ENCERRAR_MS < agora)) status = 'completed';
   return {
     id: nosso.id,
     is_sample: false,
@@ -247,6 +341,8 @@ function descrever(evento, nosso) {
     const par = (nomes) => nomes.map(sobrenomeDe).sort().join('|');
     if (par(luta.fighters.map((x) => x.name)) !== par(principal.lutadores.map((x) => x.name))) {
       itens.push(`ALERTA, luta principal diferente (nada muda nas lutas): banco "${dupla(principal.lutadores)}", KSW "${dupla(luta.fighters)}"`);
+    } else if (luta.result && !principal.result_outcome) {
+      itens.push(`resultado: ${luta.result.outcome === 'draw' ? 'empate' : `venceu ${principal.lutadores[luta.result.winner - 1].name}`}`);
     }
   }
   return itens;
@@ -265,6 +361,7 @@ async function montarEventos(log = console.log, { baixar = ufc.baixar, ler = ler
     return baixar(url);
   };
 
+  const resolver = criarResolvedor(pegar);
   const lista = extrairLista(await pegar(URL_LISTA));
   const montados = [];
   const falhas = [];
@@ -279,13 +376,14 @@ async function montarEventos(log = console.log, { baixar = ufc.baixar, ler = ler
     }
     const futuro = new Date(`${site.dia}T23:59:59Z`).getTime() + 86400000 > agora;
     if (nosso) {
-      if (nosso.status === 'cancelled' || nosso.status === 'completed') continue;
+      const semResultado = !lutaPrincipal(nosso) || !lutaPrincipal(nosso).result_outcome;
+      if (nosso.status === 'cancelled' || (nosso.status === 'completed' && !semResultado)) continue;
     } else if (!futuro) {
       continue; // evento passado que nunca cadastramos não interessa
     }
     try {
       const d = extrairEvento(await pegar(`${URL_EVENTO}${site.slug}`));
-      const evento = nosso ? montarExistente(nosso, d, agora) : montarNovo(site.slug, d);
+      const evento = nosso ? await montarExistente(nosso, d, agora, resolver) : await montarNovo(site.slug, d, resolver);
       montados.push(evento);
       const itens = descrever(evento, nosso);
       log(`${evento.id}: ${itens.length ? '' : 'sem mudança'}`);
@@ -313,4 +411,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { montarEventos, extrairLista, extrairEvento, interpretarTitulo, localParaUtc, montarNovo, DIVISOES };
+module.exports = { montarEventos, extrairPerfil, lerResultado, extrairLista, extrairEvento, interpretarTitulo, localParaUtc, montarNovo, DIVISOES };
