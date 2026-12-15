@@ -63,7 +63,7 @@ data/lutadores.json   cadastro dos lutadores (id, nome e foto)
 images/lutadores/     fotos dos lutadores (recortes em WebP)
 fonts/                fontes do site (licença SIL OFL)
 scripts/validar.js    validador dos JSON
-scripts/gerar-sql.js  gera supabase/dados.sql a partir dos JSON
+scripts/gerar-sql.js  (legado) gera supabase/dados.sql; não é mais usado
 scripts/servidor.js   servidor local para testes
 supabase/             esquema e dados do banco
 docs/arquitetura.md   diagramas da arquitetura
@@ -77,7 +77,7 @@ Cada lutador tem um identificador fixo (por exemplo, `charles-oliveira`) em `dat
 
 1. Recorte um quadrado de 256 px no rosto e salve em WebP como `images/lutadores/<id>.webp`, com o nome em minúsculas e até 30 KB. Guarde o original fora da pasta do projeto, se quiser mantê-lo: só o recorte final deve ficar em `images/lutadores/`.
 2. Preencha o campo `photo` do lutador em `data/lutadores.json`: caminho, licença e, quando houver, autor e links. Com permissão por escrito do autor, a licença é "Uso autorizado pelo autor".
-3. Use o `fighter_id` do lutador no `data/eventos.json`, rode o validador e gere o `dados.sql`.
+3. Use o `fighter_id` do lutador no `data/eventos.json`, rode o validador e rode no Supabase um SQL só desse lutador (não o `dados.sql`).
 
 Só entram fotos com licença livre ou com permissão por escrito de quem tem os direitos.
 
@@ -85,4 +85,4 @@ Só entram fotos com licença livre ou com permissão por escrito de quem tem os
 
 O site é publicado de graça pela Vercel, integrada ao repositório do GitHub. Cada push na branch de produção (`main`) gera um novo deploy automaticamente.
 
-Os eventos são lidos do Supabase (PostgreSQL, plano gratuito). Se o banco estiver fora do ar ou pausado, o site usa `data/eventos.json` como reserva, por isso os dois precisam ficar iguais. Para sincronizar: `node scripts/gerar-sql.js` e colar `supabase/dados.sql` no SQL Editor do Supabase.
+Os eventos são lidos do Supabase (PostgreSQL, plano gratuito). Se o banco estiver fora do ar ou pausado, o site usa `data/eventos.json` como reserva. Uma Azure Function semanal grava os eventos novos e os resultados direto no banco (UFC, PFL, ONE e KSW), então o banco pode estar à frente do JSON; o JSON é atualizado depois, à mão. Não cole o `supabase/dados.sql` no Supabase: ele apagaria e reinsere tudo.

@@ -8,39 +8,20 @@
 
 const fs = require('fs');
 const path = require('path');
-const https = require('https');
 const ufc = require('./ufc');
+const { lerBanco, utc, chaveNome, lutaPrincipal } = require('./comum');
 
 const SAIDA = path.join(__dirname, 'saida', 'eventos-ufc.json');
-const APP_JS = path.join(__dirname, '..', '..', 'js', 'app.js');
-const ARQUIVO_LUTADORES = path.join(__dirname, '..', '..', 'data', 'lutadores.json');
 
-// Usa o mesmo endereço e a mesma chave pública (somente leitura) que o site.
-async function lerBanco() {
-  const app = fs.readFileSync(APP_JS, 'utf8');
-  const url = app.match(/SUPABASE_URL = '([^']+)'/)[1];
-  const chave = app.match(/SUPABASE_CHAVE_PUBLICA = '([^']+)'/)[1];
-  const consulta = 'select=*,event_broadcasts(*),fights(*,fight_fighters(*))&organization=eq.UFC';
-  return new Promise((resolve, reject) => {
-    const req = https.get(`${url}/rest/v1/events?${consulta}`, { headers: { apikey: chave } }, (res) => {
-      const partes = [];
-      res.on('data', (p) => partes.push(p));
-      res.on('end', () => {
-        if (res.statusCode !== 200) return reject(new Error(`Supabase HTTP ${res.statusCode}`));
-        resolve(JSON.parse(Buffer.concat(partes).toString('utf8')));
-      });
-    });
-    req.setTimeout(20000, () => req.destroy(new Error('Tempo esgotado ao ler o Supabase')));
-    req.on('error', reject);
-  });
-}
+// Evento sem card: a UFC chama de "UFC Fight Night: TBD x TBD". Guardamos só "UFC Fight Night".
+const temTbd = (nome) => /\bTBD\b/i.test(nome || '');
+const semTbd = (nome) => nome.replace(/:\s*TBD\s*x\s*TBD\s*$/i, '');
 
-const utc = (data) => new Date(data).toISOString().replace('.000Z', 'Z');
-const chaveNome = (nome) => ufc.semAcento(nome).replace(/[^a-z0-9]+/g, '');
-
-function lutaPrincipal(evento) {
-  const luta = evento.fights.find((f) => f.order === 1);
-  return luta ? { ...luta, lutadores: [...luta.fight_fighters].sort((a, b) => a.position - b.position) } : null;
+// Nome provisório (sem card) é trocado pelo da página quando o card sai. Nome conferido à mão é mantido.
+function nomeAtualizado(nosso, detalhe) {
+  const provisorio = temTbd(nosso.name) || nosso.name === 'UFC Fight Night';
+  if (!provisorio) return nosso.name;
+  return detalhe.nome && !temTbd(detalhe.nome) ? detalhe.nome : semTbd(nosso.name);
 }
 
 // Evento já cadastrado precisa ser lido? Futuro ainda aberto, ou passado sem resultado.
@@ -89,7 +70,7 @@ function atualizarExistente(site, detalhe, nosso) {
     id: nosso.id,
     is_sample: false,
     organization: 'UFC',
-    name: nosso.name,
+    name: nomeAtualizado(nosso, detalhe),
     starts_at: site.starts_at,
     status: detalhe.resultado ? 'completed' : nosso.status,
     venue: { name: mesmoLocal ? nosso.venue_name : site.venue, city: nosso.venue_city, country: nosso.venue_country },
@@ -104,12 +85,15 @@ function descrever(evento, nosso) {
   const dupla = (l) => l.map((x) => x.name).join(' x ');
   if (!nosso) return [`NOVO: ${luta ? dupla(luta.fighters) : 'card a anunciar'} em ${evento.starts_at}`];
   const itens = [];
+  if (nosso.name !== evento.name) itens.push(`nome: "${nosso.name}" -> "${evento.name}"`);
   if (utc(nosso.starts_at) !== evento.starts_at) itens.push(`data/hora: ${utc(nosso.starts_at)} -> ${evento.starts_at}`);
   if (nosso.venue_name !== evento.venue.name) itens.push(`local: ${nosso.venue_name} -> ${evento.venue.name}`);
   if (nosso.status !== evento.status) itens.push(`status: ${nosso.status} -> ${evento.status}`);
   const principal = lutaPrincipal(nosso);
   const chaves = (l) => l.map((x) => chaveNome(x.name)).sort().join('|');
-  if ((luta ? chaves(luta.fighters) : '') !== (principal ? chaves(principal.lutadores) : '')) {
+  if (luta && !principal) {
+    itens.push(`card anunciado: ${dupla(luta.fighters)}`);
+  } else if ((luta ? chaves(luta.fighters) : '') !== (principal ? chaves(principal.lutadores) : '')) {
     itens.push(`ALERTA, luta principal diferente (nada muda nas lutas): banco "${principal ? dupla(principal.lutadores) : 'sem luta'}", UFC "${luta ? dupla(luta.fighters) : 'a definir'}"`);
   } else if (luta && luta.result && !principal.result_outcome) {
     itens.push(`resultado: ${luta.result.outcome === 'draw' ? 'empate' : `venceu ${luta.fighters[luta.result.winner - 1].name}`}`);
@@ -117,10 +101,11 @@ function descrever(evento, nosso) {
   return itens;
 }
 
-async function main() {
-  const banco = await lerBanco();
+// Monta os eventos como seriam enviados ao upsert_evento. Não grava nada.
+async function montarEventos(log = console.log) {
+  const banco = await lerBanco('events?select=*,event_broadcasts(*),fights(*,fight_fighters(*))&organization=eq.UFC');
   const porSlug = new Map(banco.map((e) => [ufc.slugDoSourceUrl(e.source_url), e]));
-  const idsCadastrados = new Set(JSON.parse(fs.readFileSync(ARQUIVO_LUTADORES, 'utf8')).fighters.map((f) => f.id));
+  const idsCadastrados = new Set((await lerBanco('fighters?select=id')).map((f) => f.id));
 
   // Respeita o crawl-delay do robots.txt da UFC entre todas as requisições.
   let primeira = true;
@@ -151,7 +136,10 @@ async function main() {
         const atletas = {};
         for (const l of detalhe.lutadores) atletas[l.slug] = ufc.extrairAtleta(await pegar(`https://www.ufc.com.br/athlete/${l.slug}`));
         evento = ufc.montarRascunho(site, detalhe, atletas, idsCadastrados).evento;
-        if (aDefinir) evento.fights = [];
+        if (aDefinir) {
+          evento.fights = [];
+          evento.name = semTbd(evento.name);
+        }
         else Object.assign(evento.fights[0], (({ weight_class, weight_limit_lbs }) => ({ weight_class, weight_limit_lbs }))(categoriaNova(detalhe)));
       }
       if (evento.fights[0] && typeof evento.fights[0].weight_limit_lbs !== 'number') {
@@ -159,21 +147,30 @@ async function main() {
       }
       montados.push(evento);
       const itens = descrever(evento, nosso);
-      console.log(`${evento.id}: ${itens.length ? '' : 'sem mudança'}`);
-      itens.forEach((i) => console.log(`    ${i}`));
+      log(`${evento.id}: ${itens.length ? '' : 'sem mudança'}`);
+      itens.forEach((i) => log(`    ${i}`));
     } catch (erro) {
       falhas.push(site.slug);
-      console.log(`${site.slug}: FALHOU (${erro.message})`);
+      log(`${site.slug}: FALHOU (${erro.message})`);
     }
   }
 
+  return { montados, falhas };
+}
+
+async function main() {
+  const { montados, falhas } = await montarEventos();
   fs.mkdirSync(path.dirname(SAIDA), { recursive: true });
   fs.writeFileSync(SAIDA, JSON.stringify(montados, null, 2) + '\n');
   console.log(`\nSIMULAÇÃO: ${montados.length} evento(s) montado(s), ${falhas.length} falha(s). Nada foi gravado no banco.`);
   if (falhas.length) process.exitCode = 2;
 }
 
-main().catch((erro) => {
-  console.error('Falha na simulação:', erro.message);
-  process.exit(2);
-});
+if (require.main === module) {
+  main().catch((erro) => {
+    console.error('Falha na simulação:', erro.message);
+    process.exit(2);
+  });
+}
+
+module.exports = { montarEventos };

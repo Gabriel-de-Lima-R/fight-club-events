@@ -3,6 +3,8 @@
   "private": true,
   "description": "Coletor de eventos do Fight Club (MVP4). Dependências isoladas do site, que continua sem etapa de build.",
   "dependencies": {
+    "@azure/functions": "^4.17.1",
     "pg": "^8.11.0"
-  }
+  },
+  "main": "funcao/agendamento.js"
 }

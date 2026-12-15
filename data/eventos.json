@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-07",
+  "last_updated": "2026-12-15",
   "display_timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -1312,6 +1312,98 @@
       ]
     },
     {
+      "id": "jungle-fight-158-2026-12-12",
+      "is_sample": false,
+      "organization": "JUNGLE",
+      "name": "Jungle Fight 158",
+      "starts_at": "2026-12-12T23:00:00Z",
+      "status": "completed",
+      "venue": {
+        "name": "Riocentro",
+        "city": "Rio de Janeiro",
+        "country": "Brasil"
+      },
+      "broadcast": [
+        {
+          "name": "TV Globo",
+          "type": "tv",
+          "url": null
+        },
+        {
+          "name": "SporTV",
+          "type": "tv",
+          "url": null
+        }
+      ],
+      "source_url": "https://junglefc.com.br/",
+      "fights": [
+        {
+          "order": 1,
+          "card_section": "main_event",
+          "weight_class": "Peso Pesado · disputa de cinturão",
+          "weight_limit_lbs": 265,
+          "fighters": [
+            {
+              "name": "Wesley Alec",
+              "nationality": "Brasileiro",
+              "record": null
+            },
+            {
+              "name": "Vinicius Moreira",
+              "nationality": "Brasileiro",
+              "record": null
+            }
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "jungle-fight-159-2026-12-19",
+      "is_sample": false,
+      "organization": "JUNGLE",
+      "name": "Jungle Fight 159",
+      "starts_at": "2026-12-19T23:00:00Z",
+      "status": "scheduled",
+      "venue": {
+        "name": "Ginásio do Ibirapuera",
+        "city": "São Paulo",
+        "country": "Brasil"
+      },
+      "broadcast": [
+        {
+          "name": "SporTV",
+          "type": "tv",
+          "url": null
+        }
+      ],
+      "source_url": "https://junglefc.com.br/",
+      "fights": [
+        {
+          "order": 1,
+          "card_section": "main_event",
+          "weight_class": "Peso Pena · disputa de cinturão",
+          "weight_limit_lbs": 145,
+          "fighters": [
+            {
+              "name": "Emerson Apache",
+              "nationality": "Brasileiro",
+              "record": null
+            },
+            {
+              "name": "Alan Adler",
+              "nationality": "Brasileiro",
+              "record": null
+            }
+          ],
+          "result": null
+        }
+      ]
+    },
+    {
       "id": "one-samurai-6-2026-12-02-sawada-nikolakakos",
       "is_sample": false,
       "organization": "ONE",
@@ -1329,19 +1421,17 @@
         {
           "order": 1,
           "card_section": "main_event",
-          "weight_class": "Peso Átomo feminino · disputa de cinturão",
-          "weight_limit_lbs": 115,
+          "weight_class": "Peso Palha",
+          "weight_limit_lbs": 125,
           "fighters": [
             {
-              "fighter_id": "chihiro-sawada",
-              "name": "Chihiro Sawada",
-              "nationality": "Japonesa",
+              "name": "Hiroba Minowa",
+              "nationality": "Japonês",
               "record": null
             },
             {
-              "fighter_id": "anastasia-nikolakakos",
-              "name": "Anastasia Nikolakakos",
-              "nationality": "Canadense",
+              "name": "Fabio Henrique",
+              "nationality": "Brasileiro",
               "record": null
             }
           ],
@@ -1410,7 +1500,7 @@
       "organization": "PFL",
       "name": "PFL Khobar",
       "starts_at": "2026-12-11T15:00:00Z",
-      "status": "scheduled",
+      "status": "completed",
       "venue": {
         "name": "Dhahran Expo",
         "city": "Khobar",
@@ -1447,7 +1537,8 @@
                 "no_contests": null
               }
             }
-          ]
+          ],
+          "result": null
         }
       ]
     },
@@ -1457,7 +1548,7 @@
       "organization": "PFL",
       "name": "PFL Africa: Kigali",
       "starts_at": "2026-12-12T16:00:00Z",
-      "status": "scheduled",
+      "status": "completed",
       "venue": {
         "name": "BK Arena",
         "city": "Kigali",
@@ -1494,7 +1585,8 @@
                 "no_contests": null
               }
             }
-          ]
+          ],
+          "result": null
         }
       ]
     },
@@ -1504,7 +1596,7 @@
       "organization": "UFC",
       "name": "UFC 335: Oliveira x Lopes",
       "starts_at": "2026-12-13T02:00:00Z",
-      "status": "scheduled",
+      "status": "completed",
       "venue": {
         "name": "T-Mobile Arena",
         "city": "Las Vegas",
@@ -1549,7 +1641,11 @@
               },
               "reach_in": 72.5
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         }
       ]
     },
@@ -1690,7 +1786,7 @@
       "is_sample": false,
       "organization": "UFC",
       "name": "UFC 336: Van x Kape",
-      "starts_at": "2027-01-31T02:00:00Z",
+      "starts_at": "2027-01-31T01:00:00Z",
       "status": "scheduled",
       "venue": {
         "name": "Scotiabank Arena",
@@ -1734,7 +1830,8 @@
                 "no_contests": null
               }
             }
-          ]
+          ],
+          "result": null
         },
         {
           "order": 2,
@@ -1762,7 +1859,8 @@
                 "no_contests": null
               }
             }
-          ]
+          ],
+          "result": null
         }
       ]
     },
@@ -1771,7 +1869,7 @@
       "is_sample": false,
       "organization": "UFC",
       "name": "UFC Fight Night: Salkilld x Saint Denis",
-      "starts_at": "2027-02-06T22:00:00Z",
+      "starts_at": "2027-02-07T01:00:00Z",
       "status": "scheduled",
       "venue": {
         "name": "Afterpay Arena",
@@ -1815,9 +1913,341 @@
                 "no_contests": null
               }
             }
-          ]
+          ],
+          "result": null
         }
       ]
+    },
+    {
+      "id": "one-samurai-7-2027-01-16-kholmirzaev-wakamatsu",
+      "is_sample": false,
+      "organization": "ONE",
+      "name": "ONE SAMURAI 7",
+      "starts_at": "2027-01-16T08:30:00Z",
+      "status": "scheduled",
+      "venue": {
+        "name": "EBARA WAVE Arena Ota",
+        "city": "Tóquio",
+        "country": "Japão"
+      },
+      "broadcast": [],
+      "source_url": "https://www.onefc.com/events/one-samurai-7/",
+      "fights": [
+        {
+          "order": 1,
+          "card_section": "main_event",
+          "weight_class": "Peso Mosca · disputa de cinturão",
+          "weight_limit_lbs": 135,
+          "fighters": [
+            {
+              "name": "Avazbek Kholmirzaev",
+              "nationality": null,
+              "record": null
+            },
+            {
+              "name": "Yuya Wakamatsu",
+              "nationality": null,
+              "record": null
+            }
+          ],
+          "result": null
+        }
+      ]
+    },
+    {
+      "id": "ufc-fn-2027-01-16-rodriguez-garcia",
+      "is_sample": false,
+      "organization": "UFC",
+      "name": "UFC Dallas: Rodriguez x Garcia",
+      "starts_at": "2027-01-17T01:00:00Z",
+      "status": "scheduled",
+      "venue": {
+        "name": "American Airlines Center",
+        "city": "Dallas",
+        "country": "Estados Unidos"
+      },
+      "broadcast": [
+        {
+          "name": "Paramount+",
+          "type": "streaming",
+          "url": null
+        }
+      ],
+      "source_url": "https://www.ufc.com.br/event/ufc-fight-night-january-16-2027",
+      "fights": [
+        {
+          "order": 1,
+          "card_section": "main_event",
+          "weight_class": "Peso Pena",
+          "weight_limit_lbs": 145,
+          "fighters": [
+            {
+              "name": "Yair Rodriguez",
+              "nationality": null,
+              "record": {
+                "wins": 21,
+                "losses": 5,
+                "draws": 0,
+                "no_contests": null
+              },
+              "reach_in": 71
+            },
+            {
+              "name": "Steve Garcia",
+              "nationality": null,
+              "record": {
+                "wins": 19,
+                "losses": 6,
+                "draws": 0,
+                "no_contests": null
+              },
+              "reach_in": 75
+            }
+          ],
+          "result": null
+        }
+      ]
+    },
+    {
+      "id": "ksw-125-2027-01-23-lesko-rozanski",
+      "is_sample": false,
+      "organization": "KSW",
+      "name": "KSW 125: Leśko x Różański",
+      "starts_at": "2027-01-23T18:00:00Z",
+      "status": "scheduled",
+      "venue": {
+        "name": "ATM Studio",
+        "city": "Warszawa",
+        "country": "Polônia"
+      },
+      "broadcast": [
+        {
+          "name": "KSWTV",
+          "type": "streaming",
+          "url": "https://kswtv.com/"
+        },
+        {
+          "name": "Canal+",
+          "type": "tv",
+          "url": null
+        }
+      ],
+      "source_url": "https://www.kswmma.com/en/event/ksw-125",
+      "fights": [
+        {
+          "order": 1,
+          "card_section": "main_event",
+          "weight_class": "Peso Leve · cinturão",
+          "weight_limit_lbs": 155,
+          "fighters": [
+            {
+              "name": "Bartosz Leśko",
+              "nationality": null,
+              "record": null
+            },
+            {
+              "name": "Maciej Różański",
+              "nationality": null,
+              "record": null
+            }
+          ],
+          "result": null
+        }
+      ]
+    },
+    {
+      "id": "ufc-fn-2027-01-23-brady-bonfim",
+      "is_sample": false,
+      "organization": "UFC",
+      "name": "UFC Fight Night: Bonfim x Brady",
+      "starts_at": "2027-01-24T01:00:00Z",
+      "status": "scheduled",
+      "venue": {
+        "name": "Meta APEX",
+        "city": "Las Vegas",
+        "country": "Estados Unidos"
+      },
+      "broadcast": [
+        {
+          "name": "Paramount+",
+          "type": "streaming",
+          "url": null
+        }
+      ],
+      "source_url": "https://www.ufc.com.br/event/ufc-fight-night-january-23-2027",
+      "fights": [
+        {
+          "order": 1,
+          "card_section": "main_event",
+          "weight_class": "Peso Meio-médio",
+          "weight_limit_lbs": 170,
+          "fighters": [
+            {
+              "name": "Sean Brady",
+              "nationality": null,
+              "record": {
+                "wins": 19,
+                "losses": 2,
+                "draws": 0,
+                "no_contests": null
+              },
+              "reach_in": 72
+            },
+            {
+              "name": "Gabriel Bonfim",
+              "nationality": null,
+              "record": {
+                "wins": 20,
+                "losses": 1,
+                "draws": 0,
+                "no_contests": null
+              },
+              "reach_in": 72.5
+            }
+          ],
+          "result": null
+        }
+      ]
+    },
+    {
+      "id": "ufc-fn-2027-02-13-pyfer-nickal",
+      "is_sample": false,
+      "organization": "UFC",
+      "name": "UFC Fight Night: Pyfer x Nickal",
+      "starts_at": "2027-02-14T01:00:00Z",
+      "status": "scheduled",
+      "venue": {
+        "name": "Rocket Arena",
+        "city": "Cleveland",
+        "country": "Estados Unidos"
+      },
+      "broadcast": [
+        {
+          "name": "Paramount+",
+          "type": "streaming",
+          "url": null
+        }
+      ],
+      "source_url": "https://www.ufc.com.br/event/ufc-fight-night-february-13-2027",
+      "fights": [
+        {
+          "order": 1,
+          "card_section": "main_event",
+          "weight_class": "Peso Médio",
+          "weight_limit_lbs": 185,
+          "fighters": [
+            {
+              "name": "Joe Pyfer",
+              "nationality": null,
+              "record": {
+                "wins": 16,
+                "losses": 3,
+                "draws": 0,
+                "no_contests": null
+              },
+              "reach_in": 75
+            },
+            {
+              "name": "Bo Nickal",
+              "nationality": null,
+              "record": {
+                "wins": 9,
+                "losses": 1,
+                "draws": 0,
+                "no_contests": null
+              },
+              "reach_in": 76
+            }
+          ],
+          "result": null
+        }
+      ]
+    },
+    {
+      "id": "ufc-337-2027-02-20",
+      "is_sample": false,
+      "organization": "UFC",
+      "name": "UFC 337",
+      "starts_at": "2027-02-21T01:00:00Z",
+      "status": "scheduled",
+      "venue": {
+        "name": "Kia Center",
+        "city": "Orlando",
+        "country": "Estados Unidos"
+      },
+      "broadcast": [
+        {
+          "name": "Paramount+",
+          "type": "streaming",
+          "url": null
+        }
+      ],
+      "source_url": "https://www.ufc.com.br/event/ufc-337",
+      "fights": [
+        {
+          "order": 1,
+          "card_section": "main_event",
+          "weight_class": "Peso Médio · disputa de cinturão",
+          "weight_limit_lbs": 185,
+          "fighters": [
+            {
+              "name": "Sean Strickland",
+              "nationality": null,
+              "record": null
+            },
+            {
+              "name": "Nassourdine Imavov",
+              "nationality": null,
+              "record": null
+            }
+          ],
+          "result": null
+        }
+      ]
+    },
+    {
+      "id": "ufc-fn-2027-02-27",
+      "is_sample": false,
+      "organization": "UFC",
+      "name": "UFC Fight Night",
+      "starts_at": "2027-02-28T01:00:00Z",
+      "status": "scheduled",
+      "venue": {
+        "name": "Meta APEX",
+        "city": "Las Vegas",
+        "country": "Estados Unidos"
+      },
+      "broadcast": [
+        {
+          "name": "Paramount+",
+          "type": "streaming",
+          "url": null
+        }
+      ],
+      "source_url": "https://www.ufc.com.br/event/ufc-fight-night-february-27-2027",
+      "fights": []
+    },
+    {
+      "id": "ufc-fn-2027-03-06",
+      "is_sample": false,
+      "organization": "UFC",
+      "name": "UFC Fight Night",
+      "starts_at": "2027-03-07T01:00:00Z",
+      "status": "scheduled",
+      "venue": {
+        "name": "Meta APEX",
+        "city": "Las Vegas",
+        "country": "Estados Unidos"
+      },
+      "broadcast": [
+        {
+          "name": "Paramount+",
+          "type": "streaming",
+          "url": null
+        }
+      ],
+      "source_url": "https://www.ufc.com.br/event/ufc-fight-night-march-06-2027",
+      "fights": []
     }
   ]
 }
