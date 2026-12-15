@@ -43,7 +43,7 @@ Site estático, gratuito e sem login que reúne a agenda dos próximos eventos d
 - data/eventos.json
 - data/lutadores.json: cadastro dos lutadores (id, nome e foto), espelha a tabela fighters (MVP3)
 - scripts/validar.js: confere eventos.json e lutadores.json antes de cada commit
-- scripts/gerar-sql.js: gera supabase/dados.sql a partir dos JSON (MVP2)
+- scripts/gerar-sql.js: gera supabase/dados.sql a partir dos JSON (MVP2). LEGADO: não é mais usado desde que o coletor passou a gravar no banco (2026-12-15); veja a seção "MVP2"
 - scripts/coletor/ufc.js: coletor da UFC (MVP4). Lê a agenda oficial, compara com o eventos.json e, com --rascunho, gera rascunho dos eventos novos em scripts/coletor/saida/ (ignorada pelo Git)
 - scripts/coletor/simular-ufc.js: coletor da UFC em modo simulação (MVP4), só a luta principal; mostra o que seria enviado ao upsert_evento, sem gravar
 - scripts/coletor/enviar-ufc.js: envia ao upsert_evento os eventos montados pela simulação; pede a senha do coletor no terminal e confirmação (MVP4)
@@ -54,9 +54,8 @@ Site estático, gratuito e sem login que reúne a agenda dos próximos eventos d
 - scripts/coletor/ksw.js: coletor da KSW (MVP4), só a luta principal, com nome completo e resultado vindos do perfil do lutador; roda na Function junto com UFC, PFL e ONE
 - scripts/coletor/aplicar-rascunho.js: aplica o rascunho no eventos.json e escreve o texto do Pull Request (MVP4)
 - scripts/coletor/funcao/: Azure Function semanal (MVP4), que simula por padrão. A pasta scripts/coletor/ é a raiz da Function (host.json, package.json, .funcignore)
-- .github/workflows/coletor-ufc.yml: GitHub Actions do coletor (MVP4). DESATIVADO e a ser removido: o stakeholder pediu Azure no lugar do Actions (veja a seção "MVP4")
 - supabase/schema.sql: tabelas e regras de segurança (RLS) do PostgreSQL (MVP2)
-- supabase/dados.sql: gerado, não editar à mão (MVP2)
+- supabase/dados.sql: gerado, não editar à mão (MVP2). LEGADO e não é mais regenerado nem colado no Supabase (decisão do mantenedor, 2026-12-15): apagaria e reinseriria tudo, passando por cima do que o coletor gravou
 - supabase/coletor.sql: gravação do coletor automático (MVP4): papel coletor, função upsert_evento e tabelas coletor_log e coletor_alertas. Pode ser rodado de novo
 - images/lutadores/: fotos dos lutadores, uma por lutador, já recortadas, em WebP e com o nome em minúsculas (MVP3)
 - fonts/: fontes Inter e Barlow Condensed (licença SIL OFL), hospedadas no projeto
@@ -131,7 +130,7 @@ Objetivo: deixar de usar o JSON como fonte da verdade e passar a usar PostgreSQL
 
 - O site lê os dados pela API pública do Supabase (fetch, sem biblioteca), só leitura. A Project URL e a chave anon/publishable podem ficar no código; a RLS garante que o acesso anônimo só consegue ler.
 - Nunca guardar no repositório nem no chat: senha do banco e chave service_role/secret.
-- data/eventos.json e o banco precisam ficar sempre iguais, porque o JSON é o fallback do site. Fluxo manual: editar o JSON, rodar o validador, rodar node scripts/gerar-sql.js e colar supabase/dados.sql no SQL Editor do Supabase (o arquivo apaga e reinsere tudo, então pode ser rodado de novo). Todo commit que mude o JSON deve incluir o dados.sql regenerado.
+- data/eventos.json e o banco precisam ficar sempre iguais, porque o JSON é o fallback do site. Fluxo manual: editar o JSON, rodar o validador, rodar node scripts/gerar-sql.js e colar supabase/dados.sql no SQL Editor do Supabase (o arquivo apaga e reinsere tudo, então pode ser rodado de novo). ATUALIZAÇÃO (2026-12-15): desde que o coletor grava no banco, o fluxo acima não vale mais. O banco é a fonte da verdade e o JSON é atualizado depois, à mão com o Claude. Correções no banco usam SQL só do evento afetado, e o dados.sql não é mais regenerado nem commitado a cada mudança.
 - No plano gratuito o projeto pausa após cerca de 1 semana sem atividade. A pausa não apaga os dados: o projeto fica adormecido e é reativado pelo painel (Restore). O botão de restauração fica disponível por 90 dias após a pausa; depois disso só dá para baixar o backup. Enquanto estiver pausado, o site continua funcionando pelo JSON.
 - Etapas: (1) esquema e importação dos dados (feito); (2) site lendo do Supabase com fallback para o JSON; (3) definir como os dados passam a ser editados no banco e o que acontece com o validador.
 
@@ -158,7 +157,7 @@ Objetivo: ampliar a cobertura e o conteúdo do site sem perder as regras dos MVP
 - As fotos ficam no repositório, em images/lutadores/, publicadas pela Vercel (funcionam mesmo com o Supabase pausado). Formato WebP, quadrado, pequeno (cerca de 256 px e até 30 KB).
 - Para reaproveitar a foto entre eventos, cada lutador ganha um identificador fixo (fighter_id, ex.: "charles-oliveira"). No banco, isso vira uma tabela fighters (nome, foto, autor, licença e links), referenciada pelas lutas.
 - data/lutadores.json espelha a tabela fighters: { "fighters": [ { id, name, photo } ] }. photo é null ou { path, author, license, license_url, source_url }, com path em images/lutadores/ e terminando em .webp. O validador confere os dois arquivos juntos.
-- Fluxo de cada foto nova: o mantenedor salva a imagem bruta em images/lutadores/ (qualquer nome e formato) e avisa; ela é recortada num quadrado de 256 px centrado no rosto e substituída pelo arquivo final images/lutadores/<fighter_id>.webp (nome em minúsculas, porque a Vercel diferencia maiúsculas de minúsculas). O original não é guardado no projeto, para não pesar nem ser publicado por engano; quem quiser manter os originais guarda fora da pasta do projeto. Depois: cadastrar em data/lutadores.json, preencher o fighter_id nos eventos, rodar o validador e o gerar-sql, e colar o dados.sql no Supabase. Evitar fotos com marca de casa de apostas visível. Nunca commitar foto bruta: o validador avisa sobre qualquer arquivo de images/lutadores/ que não esteja em lutadores.json.
+- Fluxo de cada foto nova: o mantenedor salva a imagem bruta em images/lutadores/ (qualquer nome e formato) e avisa; ela é recortada num quadrado de 256 px centrado no rosto e substituída pelo arquivo final images/lutadores/<fighter_id>.webp (nome em minúsculas, porque a Vercel diferencia maiúsculas de minúsculas). O original não é guardado no projeto, para não pesar nem ser publicado por engano; quem quiser manter os originais guarda fora da pasta do projeto. Depois: cadastrar em data/lutadores.json, preencher o fighter_id nos eventos, rodar o validador e rodar no Supabase um SQL só dos lutadores e das lutas afetados (não o dados.sql). Evitar fotos com marca de casa de apostas visível. Nunca commitar foto bruta: o validador avisa sobre qualquer arquivo de images/lutadores/ que não esteja em lutadores.json.
 - Escopo atual: só os lutadores das lutas principais dos próximos eventos. Eventos já encerrados e as demais lutas do card ficam com as iniciais.
 - Posição na tela: no destaque do topo, a foto fica no lugar das iniciais; nos cards da agenda e do calendário, um círculo pequeno ao lado do nome (foto ou iniciais). Créditos completos numa lista na aba Sobre e no title da foto.
 
@@ -188,7 +187,7 @@ Decisões já tomadas:
 
 Estado atual:
 - Feito: scripts/coletor/ufc.js (relatório de diferenças e rascunho de eventos novos da UFC, testado ao vivo e aprovado pelo validador) e scripts/coletor/aplicar-rascunho.js.
-- .github/workflows/coletor-ufc.yml está na main, mas DESATIVADO manualmente (gh workflow disable "Coletor da UFC"). Nunca rodou. Remover o arquivo (chore:) quando a Azure estiver funcionando.
+- .github/workflows/coletor-ufc.yml está na main, mas DESATIVADO manualmente (gh workflow disable "Coletor da UFC"). Nunca rodou. O arquivo foi removido em 2026-12-15.
 - LEMBRETE: os 3 eventos novos da UFC de jan/fev de 2027 (Rodriguez x Garcia, Bonfim x Brady, Pyfer x Nickal) NÃO foram cadastrados no eventos.json de propósito. Decisão do mantenedor (2026-11-21): cadastrar só quando o coletor rodar na Azure, usando-os como primeiro teste real do fluxo automático. Não cadastrar à mão antes disso.
 - Jungle Fight 157 (28/11/2026): card anunciado e cadastrado à mão em 2026-11-21, só com a luta principal informada pelo mantenedor (Marcelo Medeiros x Agy Sardari, peso leve, disputa de cinturão). A fonte oficial (junglefc.com.br) ainda não mostrava o evento nessa data; o source_url continua sendo a home. Completado no mesmo dia: local (SEST SENAT, Itajaí), nacionalidade do Medeiros (Brasileiro) e fotos dos dois lutadores (uso autorizado). Os cartéis não existem na fonte e ficam null. Decisão do mantenedor: o source_url do Jungle Fight 157 não será atualizado, porque o site oficial não monta páginas dedicadas por evento; fica a home (junglefc.com.br). O dados.sql já foi colado no Supabase.
 
@@ -243,8 +242,8 @@ Em aberto:
 3. Conferir o cadastro manual do ONE Samurai 6: a luta principal cadastrada (Sawada x Nikolakakos) não aparece no card da página da ONE. Conferir também se Abevi x Dzhabrailov é mesmo a principal de MMA do ONE Fight Night 50 (a primeira de MMA da página é Cesar x Anh Do).
 4. (FEITO em 2026-12-15, eventos.json sincronizado com o banco à mão; repetir quando precisar) Definir como trazer para o eventos.json o que só existe no banco (resultado do UFC 335, encerramento de PFL Khobar e Kigali, eventos novos da UFC e da ONE). Hoje o validador avisa sobre eventos agendados que já passaram e sobre last_updated antigo. Lembrete: NÃO colar o dados.sql no Supabase.
 5. Resultados da PFL (Khobar e Kigali) e cinturão/nacionalidade da PFL: continuam manuais (a fonte aberta não traz).
-6. Atualizar docs/arquitetura.md com a Azure Function, o Application Insights e o fluxo do coletor (regra do MVP3: atualizar os diagramas quando o fluxo dos dados muda).
-7. Arrumação, com aprovação: remover .github/workflows/coletor-ufc.yml (chore:) e levar a develop para a main (a main ainda não tem o código da PFL, da ONE nem as últimas mudanças da Function; o site não é afetado, pois a Function é publicada pela linha de comando).
+6. (FEITO em 2026-12-15) Atualizar docs/arquitetura.md com a Azure Function, o Application Insights e o fluxo do coletor (regra do MVP3: atualizar os diagramas quando o fluxo dos dados muda).
+7. (FEITO em 2026-12-15) Arrumação: workflow do Actions removido e develop levada para a main. O item 6 (docs/arquitetura.md com a Azure Function) também foi feito.
 8. Lembretes de operação: publicar a Function de novo = zip com host.json, package.json, package-lock.json, ufc.js, simular-ufc.js, gravar.js, comum.js, pfl.js, one.js, ksw.js, supabase-ca.crt e funcao/, enviado com az functionapp deployment source config-zip --build-remote true. No portal, COLETOR_GRAVAR deve ser exatamente "sim"; atualizar a página (F5) antes de editar as variáveis.
 
 ## Fora dos MVPs (não implementar sem pedido)
