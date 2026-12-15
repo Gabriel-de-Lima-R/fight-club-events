@@ -223,6 +223,7 @@ Decisões de 2026-12-07:
 - Evento sem card é gravado como "UFC Fight Night" (sem "TBD x TBD"); quando o card sai, o nome provisório é trocado pelo título da página. Nome conferido à mão é mantido.
 - PFL (2026-12-14, só simulação, fora da Function): a fonte aberta (pflmma.com/events, página do evento e do lutador) traz nome, local, horário, luta principal (1º par do JSON-LD, na ordem do card), cartel, envergadura e divisão. NÃO traz resultado, cinturão nem nacionalidade (o card completo vem de /ajax/, proibido pelo robots.txt, e não é usado): esses ficam manuais ou null. Horário de meia-noite no JSON-LD é marcador vazio e é ignorado. Evento da PFL que a lista marca como VIEW RESULTS e está agendado no banco passa a encerrado (sem resultado).
 - 2026-12-15: a PFL entrou na Function (UFC e PFL na mesma execução semanal, com falha isolada por organização; o log mostra [UFC] e [PFL]). Testada na Azure com gravação ligada: 11 processados, 0 rejeitados; Khobar e Kigali passaram a encerrados, sem resultado. Fica manual na PFL: resultado, cinturão e nacionalidade.
+- Decisão do mantenedor (2026-12-15): NÃO haverá job diário de resultados. O job semanal já grava os resultados dos eventos que passaram (atraso de até 7 dias; hoje só a UFC tem resultado na fonte aberta). ONE e KSW: investigar as fontes antes de construir. Custo: conferir e levar ao stakeholder antes de 02/01.
 
 Em aberto:
 1. Medir o custo real depois de cerca de uma semana e decidir o que fazer antes do fim do teste (por volta de 02/01/2027).
