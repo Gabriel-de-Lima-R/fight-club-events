@@ -1544,7 +1544,10 @@
               }
             }
           ],
-          "result": null
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         }
       ]
     },
@@ -1592,7 +1595,10 @@
               }
             }
           ],
-          "result": null
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         }
       ]
     },
