@@ -318,6 +318,204 @@
         "license_url": null,
         "source_url": null
       }
+    },
+    {
+      "id": "alan-adler",
+      "name": "Alan Adler",
+      "photo": {
+        "path": "images/lutadores/alan-adler.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "avazbek-kholmirzaev",
+      "name": "Avazbek Kholmirzaev",
+      "photo": {
+        "path": "images/lutadores/avazbek-kholmirzaev.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "bartosz-lesko",
+      "name": "Bartosz Leśko",
+      "photo": {
+        "path": "images/lutadores/bartosz-lesko.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "bo-nickal",
+      "name": "Bo Nickal",
+      "photo": {
+        "path": "images/lutadores/bo-nickal.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "emerson-apache",
+      "name": "Emerson Apache",
+      "photo": {
+        "path": "images/lutadores/emerson-apache.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "fabio-henrique",
+      "name": "Fabio Henrique",
+      "photo": {
+        "path": "images/lutadores/fabio-henrique.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "gabriel-bonfim",
+      "name": "Gabriel Bonfim",
+      "photo": {
+        "path": "images/lutadores/gabriel-bonfim.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "hiroba-minowa",
+      "name": "Hiroba Minowa",
+      "photo": {
+        "path": "images/lutadores/hiroba-minowa.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "joe-pyfer",
+      "name": "Joe Pyfer",
+      "photo": {
+        "path": "images/lutadores/joe-pyfer.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "maciej-rozanski",
+      "name": "Maciej Różański",
+      "photo": {
+        "path": "images/lutadores/maciej-rozanski.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "nassourdine-imavov",
+      "name": "Nassourdine Imavov",
+      "photo": {
+        "path": "images/lutadores/nassourdine-imavov.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "sean-brady",
+      "name": "Sean Brady",
+      "photo": {
+        "path": "images/lutadores/sean-brady.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "sean-strickland",
+      "name": "Sean Strickland",
+      "photo": {
+        "path": "images/lutadores/sean-strickland.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "steve-garcia",
+      "name": "Steve Garcia",
+      "photo": {
+        "path": "images/lutadores/steve-garcia.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "vinicius-moreira",
+      "name": "Vinicius Moreira",
+      "photo": {
+        "path": "images/lutadores/vinicius-moreira.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "wesley-alec",
+      "name": "Wesley Alec",
+      "photo": {
+        "path": "images/lutadores/wesley-alec.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "yair-rodriguez",
+      "name": "Yair Rodriguez",
+      "photo": {
+        "path": "images/lutadores/yair-rodriguez.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "yuya-wakamatsu",
+      "name": "Yuya Wakamatsu",
+      "photo": {
+        "path": "images/lutadores/yuya-wakamatsu.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
     }
   ]
 }

@@ -55,7 +55,7 @@ flowchart TB
     end
 
     subgraph azure ["Azure (crédito de teste; Flex Consumption, East US)"]
-        funcao["Function semanal<br/>segundas, 12:00 UTC<br/>(UFC, PFL, ONE e KSW)"]
+        funcao["Function (2x por semana)<br/>segundas e sextas, 12:00 UTC<br/>(UFC, PFL, ONE e KSW)"]
         insights["Application Insights<br/>(logs da Function)"]
         funcao -.-> insights
     end
@@ -88,7 +88,7 @@ Como o site carrega os dados ([js/app.js](../js/app.js)):
 
 Como os dados chegam ao banco (desde o MVP4):
 
-1. **Coletor automático (Azure Function).** Toda segunda às 12:00 UTC (9h de Brasília) a Function lê as fontes abertas de UFC, PFL, ONE e KSW, monta só a **luta principal** de cada evento e chama a função `upsert_evento` do banco. Cada organização roda isolada: se uma falhar, as outras seguem. O código fica em `scripts/coletor/` (`ufc.js` via `simular-ufc.js`, `pfl.js`, `one.js`, `ksw.js`, `gravar.js`, `comum.js` e `funcao/`). A Function só grava com a configuração `COLETOR_GRAVAR=sim`; para pausar, basta apagá-la.
+1. **Coletor automático (Azure Function).** Toda segunda e sexta às 12:00 UTC (9h de Brasília) a Function lê as fontes abertas de UFC, PFL, ONE e KSW, monta só a **luta principal** de cada evento e chama a função `upsert_evento` do banco. Cada organização roda isolada: se uma falhar, as outras seguem. O código fica em `scripts/coletor/` (`ufc.js` via `simular-ufc.js`, `pfl.js`, `one.js`, `ksw.js`, `gravar.js`, `comum.js` e `funcao/`). A Function só grava com a configuração `COLETOR_GRAVAR=sim`; para pausar, basta apagá-la.
 2. **O que o banco faz.** `upsert_evento` ([supabase/coletor.sql](../supabase/coletor.sql)) valida o evento (as mesmas regras do `validar.js`), insere e atualiza, **nunca apaga**, guarda cada mudança em `coletor_log` e cria alertas em `coletor_alertas` (luta principal divergente, resultado divergente, status que regride, transmissão que sumiu). Os alertas são resolvidos à mão.
 3. **Jungle Fight e o que o coletor não traz** (resultado e cinturão da PFL, por exemplo) continuam manuais, por SQL só do evento afetado.
 4. **JSON.** O banco é a fonte da verdade. `data/eventos.json` e `data/lutadores.json` são o fallback do site e são sincronizados com o banco depois, à mão (com o Claude), seguidos do validador. O `dados.sql` não é mais gerado nem colado, porque apagaria e reinsere tudo, passando por cima do que o coletor gravou.

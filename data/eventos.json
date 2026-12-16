@@ -1344,11 +1344,13 @@
           "weight_limit_lbs": 265,
           "fighters": [
             {
+              "fighter_id": "wesley-alec",
               "name": "Wesley Alec",
               "nationality": "Brasileiro",
               "record": null
             },
             {
+              "fighter_id": "vinicius-moreira",
               "name": "Vinicius Moreira",
               "nationality": "Brasileiro",
               "record": null
@@ -1389,11 +1391,13 @@
           "weight_limit_lbs": 145,
           "fighters": [
             {
+              "fighter_id": "emerson-apache",
               "name": "Emerson Apache",
               "nationality": "Brasileiro",
               "record": null
             },
             {
+              "fighter_id": "alan-adler",
               "name": "Alan Adler",
               "nationality": "Brasileiro",
               "record": null
@@ -1425,11 +1429,13 @@
           "weight_limit_lbs": 125,
           "fighters": [
             {
+              "fighter_id": "hiroba-minowa",
               "name": "Hiroba Minowa",
               "nationality": "Japonês",
               "record": null
             },
             {
+              "fighter_id": "fabio-henrique",
               "name": "Fabio Henrique",
               "nationality": "Brasileiro",
               "record": null
@@ -1940,11 +1946,13 @@
           "weight_limit_lbs": 135,
           "fighters": [
             {
+              "fighter_id": "avazbek-kholmirzaev",
               "name": "Avazbek Kholmirzaev",
               "nationality": null,
               "record": null
             },
             {
+              "fighter_id": "yuya-wakamatsu",
               "name": "Yuya Wakamatsu",
               "nationality": null,
               "record": null
@@ -1982,6 +1990,7 @@
           "weight_limit_lbs": 145,
           "fighters": [
             {
+              "fighter_id": "yair-rodriguez",
               "name": "Yair Rodriguez",
               "nationality": null,
               "record": {
@@ -1993,6 +2002,7 @@
               "reach_in": 71
             },
             {
+              "fighter_id": "steve-garcia",
               "name": "Steve Garcia",
               "nationality": null,
               "record": {
@@ -2041,11 +2051,13 @@
           "weight_limit_lbs": 155,
           "fighters": [
             {
+              "fighter_id": "bartosz-lesko",
               "name": "Bartosz Leśko",
               "nationality": null,
               "record": null
             },
             {
+              "fighter_id": "maciej-rozanski",
               "name": "Maciej Różański",
               "nationality": null,
               "record": null
@@ -2083,6 +2095,7 @@
           "weight_limit_lbs": 170,
           "fighters": [
             {
+              "fighter_id": "sean-brady",
               "name": "Sean Brady",
               "nationality": null,
               "record": {
@@ -2094,6 +2107,7 @@
               "reach_in": 72
             },
             {
+              "fighter_id": "gabriel-bonfim",
               "name": "Gabriel Bonfim",
               "nationality": null,
               "record": {
@@ -2137,6 +2151,7 @@
           "weight_limit_lbs": 185,
           "fighters": [
             {
+              "fighter_id": "joe-pyfer",
               "name": "Joe Pyfer",
               "nationality": null,
               "record": {
@@ -2148,6 +2163,7 @@
               "reach_in": 75
             },
             {
+              "fighter_id": "bo-nickal",
               "name": "Bo Nickal",
               "nationality": null,
               "record": {
@@ -2191,11 +2207,13 @@
           "weight_limit_lbs": 185,
           "fighters": [
             {
+              "fighter_id": "sean-strickland",
               "name": "Sean Strickland",
               "nationality": null,
               "record": null
             },
             {
+              "fighter_id": "nassourdine-imavov",
               "name": "Nassourdine Imavov",
               "nationality": null,
               "record": null
