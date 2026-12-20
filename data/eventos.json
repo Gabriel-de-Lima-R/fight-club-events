@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-20",
   "display_timezone": "America/Sao_Paulo",
   "events": [
     {
@@ -1369,7 +1369,7 @@
       "organization": "JUNGLE",
       "name": "Jungle Fight 159",
       "starts_at": "2026-12-19T23:00:00Z",
-      "status": "scheduled",
+      "status": "completed",
       "venue": {
         "name": "Ginásio do Ibirapuera",
         "city": "São Paulo",
@@ -1403,7 +1403,10 @@
               "record": null
             }
           ],
-          "result": null
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         }
       ]
     },
@@ -1665,9 +1668,9 @@
       "id": "one-fn50-2026-12-18-abevi-dzhabrailov",
       "is_sample": false,
       "organization": "ONE",
-      "name": "ONE Fight Night 50",
+      "name": "ONE Fight Night 50: Bravo vs. Kouyate",
       "starts_at": "2026-12-19T02:00:00Z",
-      "status": "scheduled",
+      "status": "completed",
       "venue": {
         "name": "Lumpinee Stadium",
         "city": "Bangkok",
@@ -1679,22 +1682,26 @@
         {
           "order": 1,
           "card_section": "main_event",
-          "weight_class": "Peso Meio-médio",
-          "weight_limit_lbs": 185,
+          "weight_class": "Peso Mosca",
+          "weight_limit_lbs": 125,
           "fighters": [
             {
-              "fighter_id": "maurice-abevi",
-              "name": "Maurice Abevi",
-              "nationality": "Suíço",
+              "fighter_id": "antonio-cesar",
+              "name": "Antonio Cesar",
+              "nationality": "Brasileiro",
               "record": null
             },
             {
-              "fighter_id": "dzhabir-dzhabrailov",
-              "name": "Dzhabir Dzhabrailov",
-              "nationality": "Turco",
+              "fighter_id": "viet-anh-do",
+              "name": "Viet Anh Do",
+              "nationality": "Neozelandês / Vietnamita",
               "record": null
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         }
       ]
     },
@@ -1704,7 +1711,7 @@
       "organization": "KSW",
       "name": "KSW 124: Pawlak x Kuberski",
       "starts_at": "2026-12-19T18:00:00Z",
-      "status": "scheduled",
+      "status": "completed",
       "venue": {
         "name": "PreZero Arena",
         "city": "Gliwice",
@@ -1742,7 +1749,11 @@
               "nationality": "Polonês",
               "record": null
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 2
+          }
         }
       ]
     },
@@ -1752,7 +1763,7 @@
       "organization": "PFL",
       "name": "PFL Lyon",
       "starts_at": "2026-12-19T20:00:00Z",
-      "status": "scheduled",
+      "status": "completed",
       "venue": {
         "name": "LDLC Arena",
         "city": "Lyon",
@@ -1789,7 +1800,11 @@
                 "no_contests": null
               }
             }
-          ]
+          ],
+          "result": {
+            "outcome": "win",
+            "winner": 1
+          }
         }
       ]
     },
