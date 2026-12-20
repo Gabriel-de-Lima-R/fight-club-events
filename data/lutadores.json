@@ -516,6 +516,28 @@
         "license_url": null,
         "source_url": null
       }
+    },
+    {
+      "id": "antonio-cesar",
+      "name": "Antonio Cesar",
+      "photo": {
+        "path": "images/lutadores/antonio-cesar.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
+    },
+    {
+      "id": "viet-anh-do",
+      "name": "Viet Anh Do",
+      "photo": {
+        "path": "images/lutadores/viet-anh-do.webp",
+        "author": null,
+        "license": "Uso autorizado pelo autor",
+        "license_url": null,
+        "source_url": null
+      }
     }
   ]
 }

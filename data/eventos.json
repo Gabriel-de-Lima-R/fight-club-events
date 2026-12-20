@@ -1686,11 +1686,13 @@
           "weight_limit_lbs": 125,
           "fighters": [
             {
+              "fighter_id": "antonio-cesar",
               "name": "Antonio Cesar",
               "nationality": "Brasileiro",
               "record": null
             },
             {
+              "fighter_id": "viet-anh-do",
               "name": "Viet Anh Do",
               "nationality": "Neozelandês / Vietnamita",
               "record": null
